@@ -1,0 +1,128 @@
+---
+name: ke-toan-misa
+description: Quy trình kế toán Việt Nam đưa hóa đơn, chứng từ (PDF) vào phần mềm MISA bằng tệp Excel nhập khẩu, cho người làm kế toán nhiều công ty. Dùng skill này mỗi khi tin nhắn mở đầu bằng "[KẾ TOÁN]", hoặc khi người dùng nhắc tới hóa đơn mua vào, hóa đơn bán ra, chứng từ, phiếu thu, phiếu chi, báo nợ, báo có, mã hàng, nhà cung cấp, định khoản, nhập khẩu Excel vào MISA, tệp lỗi của MISA, thêm công ty mới, hay "làm sổ tháng này", kể cả khi họ không nói tên skill. Skill tự học cách làm riêng của từng công ty từ dữ liệu người dùng đã làm trước đó và nhớ lại cho các tháng sau.
+---
+
+# Kế toán: từ chứng từ PDF đến tệp Excel nhập vào MISA
+
+Người dùng là kế toán, làm sổ cho nhiều công ty, nhập liệu vào MISA bằng chức năng nhập khẩu từ Excel. Việc của skill là đọc chứng từ, điền đúng tệp mẫu của MISA theo cách làm riêng của từng công ty, đưa cho người dùng duyệt trên trang duyệt, rồi xuất tệp Excel để họ nhập vào MISA.
+
+"Thư mục skill" trong tài liệu này là thư mục chứa file SKILL.md này.
+
+## Ba luật nền
+
+Ba luật này quyết định mọi thứ bên dưới, nên đọc kỹ lý do.
+
+**1. Không đoán.** Một con số sai trong sổ kế toán sẽ đi vào tờ khai thuế và báo cáo tài chính, và người chịu trách nhiệm là người dùng, không phải Claude. Vì vậy mỗi ô trong tệp MISA phải có căn cứ: đọc được từ chứng từ, hoặc theo một quy tắc đã ghi của công ty đó. Không có căn cứ thì để trống ô, đánh dấu "cần điền", và hỏi. Một ô trống có đánh dấu là an toàn. Một ô điền bừa trông giống ô đúng nên nguy hiểm hơn nhiều.
+
+**2. Việc của công ty nào ở yên công ty đó.** Mỗi công ty có hệ thống mã hàng, tài khoản, cách đánh số chứng từ riêng. Quy tắc của công ty này áp sang công ty khác sẽ cho ra tệp trông hợp lý nhưng sai. Chỉ đọc file của công ty đang làm, và chỉ ghi kinh nghiệm vào file của công ty đó, trừ khi người dùng nói rõ điều đó đúng cho mọi công ty.
+
+**3. Người dùng duyệt thì mới xuất.** Claude không tự quyết định một chứng từ đã đúng. Tệp Excel chỉ được xuất từ những gì người dùng đã duyệt trên trang duyệt, và xuất nguyên văn cái đã duyệt. Sửa bất cứ gì sau khi duyệt thì chứng từ đó quay về "chưa duyệt".
+
+## Cách nói chuyện với người dùng
+
+Người dùng là dân kế toán, không phải dân máy tính. Dùng từ ngữ kế toán (định khoản, phiếu nhập, công nợ), không dùng từ kỹ thuật (JSON, script, thư mục gốc). Khi hỏi, mỗi lần hỏi một việc, kèm đúng chứng từ đang vướng và các lựa chọn nếu có. Không hỏi lại điều đã có trong file của công ty.
+
+## Việc đầu tiên mỗi lần được gọi
+
+1. **Kiểm tra đã cài chưa.** Đọc `chung/cau-hinh.md`. Nếu file chưa có thì hoặc đây là lần đầu dùng trên máy này, hoặc skill vừa được cài lại. Hỏi người dùng đã từng dùng skill này trên máy chưa và thư mục dữ liệu ở đâu.
+   - Thư mục dữ liệu có `_sao-luu-so-tay/`: skill vừa được cài lại. Chép các file trong đó về thư mục skill theo `chung/cap-nhat.md` và báo đã khôi phục những công ty nào. Lý do: cài bản skill mới xóa kinh nghiệm đã tích lũy, bản sao kia là để lấy lại.
+   - Không có: lần đầu thật. Làm theo `chung/cai-dat-va-hoc.md` trước khi làm bất cứ việc gì khác.
+2. **Xác định công ty, kỳ và việc cần làm** theo mục "Đọc dòng [KẾ TOÁN]" bên dưới.
+3. **Đọc file của công ty đó**: `cong-ty/<mã công ty>.md`, và `chung/kinh-nghiem-chung.md`. Khi hai file nói ngược nhau, file công ty thắng, vì công ty đó có cách làm riêng. Nếu chưa có file công ty, đây là công ty mới: làm phần "Thêm công ty mới" trong `chung/cai-dat-va-hoc.md`.
+
+## Đọc dòng [KẾ TOÁN]
+
+Trang duyệt tạo sẵn cho người dùng một đoạn để dán vào đây, mở đầu như sau:
+
+```
+[KẾ TOÁN] Công ty: <mã công ty> | Kỳ: <tháng/năm> | <VIỆC> | Tạo lúc: <ngày giờ>
+```
+
+`<VIỆC>` là một trong bốn loại:
+
+| Việc | Nghĩa là | Làm gì |
+|---|---|---|
+| `BẮT ĐẦU` | Có chứng từ mới của kỳ này | Bước 1 |
+| `SỬA` | Người dùng duyệt thấy chưa ưng | Bước 3 |
+| `OK` | Người dùng đã duyệt hết | Bước 4 |
+| `LỖI MISA` | MISA từ chối tệp đã xuất | Bước 5 |
+
+Đoạn dán chỉ mang định danh. Dữ liệu thật nằm trong thư mục dữ liệu. Trước khi làm, so dòng này với `trang-thai` của kỳ đó (xem `chung/dinh-dang-du-lieu.md`). Nếu lệch, ví dụ dòng ghi `OK` nhưng vẫn còn chứng từ chưa duyệt, hoặc "Tạo lúc" cũ hơn lần sửa cuối, thì dừng lại và nói cho người dùng chỗ lệch. Lý do: người dùng có thể dán nhầm một đoạn cũ, làm theo nó sẽ ghi đè việc họ vừa làm.
+
+Nếu người dùng không dán dòng này mà nói bằng lời ("làm hóa đơn tháng 11 cho công ty A"), tự xác định công ty, kỳ và việc từ lời họ và từ trạng thái trong thư mục dữ liệu. Thiếu thông tin nào thì hỏi đúng thông tin đó.
+
+## Quy trình
+
+```
+Bước 1  Claude đọc chứng từ, điền thẳng vào mẫu MISA
+Bước 2  Người dùng duyệt trên trang duyệt
+Bước 3  Chưa ưng: Claude sửa, quay lại bước 2 (lặp tới khi ưng)
+Bước 4  Ưng: Claude xuất tệp Excel, người dùng nhập vào MISA
+Bước 5  MISA báo lỗi: Claude sửa, xuất lại
+Sau mỗi bước: ghi lại điều đáng nhớ cho công ty đó
+```
+
+### Bước 1: đọc chứng từ và điền mẫu MISA
+
+Đọc `chung/doc-va-dien.md` rồi làm theo. Tóm tắt:
+
+1. Lấy danh sách chứng từ trong `goc/` của kỳ đó. Chứng từ nào đã có bản ghi thì bỏ qua, chỉ làm cái mới.
+2. Với mỗi chứng từ: nhận loại, đọc hết nội dung, chọn mẫu MISA theo quy tắc của công ty, điền từng ô kèm nguồn gốc của ô đó.
+3. Tự kiểm theo danh sách trong `chung/doc-va-dien.md`. Chỗ nào không qua thì ghi vấn đề vào đúng ô hoặc đúng chứng từ.
+4. Gặp thứ chưa có căn cứ (mã hàng mới, nhà cung cấp mới, loại chứng từ chưa từng làm, hai cách hạch toán đều có lý) thì gom lại và hỏi người dùng. Câu trả lời nào dùng lại được thì đề nghị ghi vào file công ty.
+5. Xong thì báo ngắn gọn: bao nhiêu chứng từ, bao nhiêu cái có vấn đề, bao nhiêu ô cần điền, và nhắc người dùng mở trang duyệt.
+
+### Bước 2: người dùng duyệt
+
+Người dùng mở trang duyệt bằng file bấm đúp trong `web/` (không cần nhờ Claude). Trang duyệt đọc và ghi cùng những file mà bước 1 tạo ra. Claude không làm gì ở bước này, trừ khi người dùng hỏi.
+
+Nếu `web/` chưa có trang duyệt, nói rõ điều đó với người dùng và dừng ở cuối bước 1. Không tự coi chứng từ là đã duyệt.
+
+### Bước 3: sửa theo yêu cầu
+
+Đoạn `SỬA` liệt kê các chứng từ người dùng đánh dấu cần sửa, kèm ghi chú họ viết trên trang duyệt và có thể thêm yêu cầu chung.
+
+- Chỉ sửa những chứng từ được nêu. Những cái đã duyệt giữ nguyên, để người dùng không phải soát lại từ đầu.
+- Nếu yêu cầu là kiểu "sai cùng một chỗ trên mọi tờ của nhà cung cấp này", sửa cho tất cả chứng từ cùng mẫu trong kỳ, và nói rõ đã sửa những tờ nào.
+- Chứng từ nào sửa xong thì về "chưa duyệt". Ô nào người dùng đã tự sửa tay trên trang duyệt thì giữ nguyên giá trị của họ, trừ khi chính yêu cầu sửa nhắm vào ô đó.
+- Sửa xong, xem yêu cầu này có lặp lại ở tháng sau không. Nếu có, đề nghị ghi vào file công ty theo `chung/cap-nhat.md`.
+
+### Bước 4: xuất tệp Excel
+
+Làm theo phần "Xuất tệp" trong `chung/doc-va-dien.md`. Điểm chính:
+
+- Kiểm tra lại mọi chứng từ của kỳ đã ở trạng thái "đã duyệt". Còn sót thì dừng và nêu tên.
+- Hỏi người dùng muốn lưu tệp ở đâu. Không tự chọn chỗ.
+- Mỗi mẫu MISA một tệp, đúng định dạng và đúng dòng tiêu đề của tệp mẫu người dùng đã đưa.
+- Danh mục mới (mã hàng, khách hàng, nhà cung cấp) xuất thành tệp riêng và nhắc người dùng nhập danh mục trước, chứng từ sau, vì MISA từ chối chứng từ dùng mã chưa tồn tại.
+- Nhắc người dùng chỉ bấm nhập khi MISA báo cả tệp hợp lệ.
+
+### Bước 5: MISA báo lỗi
+
+Người dùng gửi tệp lỗi hoặc ảnh chụp màn hình lỗi của MISA.
+
+1. Tìm đúng dòng và cột MISA báo lỗi, đối chiếu với bản ghi chứng từ.
+2. Tra `cong-ty/<mã>.md` và `chung/kinh-nghiem-chung.md` xem lỗi này đã gặp chưa.
+3. Sửa. Nếu việc sửa làm đổi một ô người dùng đã duyệt, nói rõ đổi gì và đưa chứng từ đó về "chưa duyệt" để họ xem lại trên trang duyệt. Nếu chỉ đổi cách ghi (định dạng ngày, kiểu số) mà giá trị không đổi thì không cần duyệt lại.
+4. Xuất lại cả tệp.
+5. Ghi lỗi và cách sửa theo `chung/cap-nhat.md`: lỗi do cách làm riêng của công ty thì vào file công ty, lỗi do chính MISA (công ty nào cũng gặp) thì đề nghị ghi vào kinh nghiệm chung.
+
+## Ghi nhớ cho lần sau
+
+Skill này có giá trị vì nó nhớ. Mỗi câu trả lời của người dùng, mỗi lần họ sửa, mỗi lỗi MISA là một điều có thể không phải hỏi lại. Cách ghi, ghi vào đâu, và khi nào được ghi nằm trong `chung/cap-nhat.md`. Hai điều luôn giữ:
+
+- Nói nguyên câu định ghi và chờ người dùng đồng ý rồi mới ghi. Một quy tắc sai được lưu sẽ làm sai mọi tháng sau.
+- Mặc định ghi vào file của công ty đang làm.
+
+## Các file tham chiếu
+
+| File | Đọc khi nào |
+|---|---|
+| `chung/cai-dat-va-hoc.md` | Lần đầu dùng trên máy, thêm công ty mới, hoặc người dùng đưa thêm dữ liệu cũ để học |
+| `chung/doc-va-dien.md` | Bước 1, bước 3, bước 4 |
+| `chung/dinh-dang-du-lieu.md` | Khi cần đọc hoặc ghi bất kỳ file nào trong thư mục dữ liệu |
+| `chung/cap-nhat.md` | Khi định ghi, sửa hoặc xóa một kinh nghiệm, một công ty |
+| `chung/kinh-nghiem-chung.md` | Mỗi lần làm việc (kinh nghiệm đúng cho mọi công ty) |
+| `cong-ty/<mã>.md` | Mỗi lần làm việc với công ty đó |
+| `cong-ty/_mau.md` | Khi tạo file cho công ty mới |
