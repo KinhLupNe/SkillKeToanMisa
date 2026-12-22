@@ -76,7 +76,8 @@ input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var
 
 /* ---------- thanh trên ---------- */
 #thanh-tren { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--mat); border-bottom: 1px solid var(--vien); flex-wrap: wrap; }
-.ten-trang { font-size: 18px; margin-right: 6px; }
+/* tranh pixel 103x103, hiện ở nửa cỡ gốc: thu nhỏ thì để trình duyệt làm mịn, chỉ phóng to mới giữ nét vuông */
+.ten-trang { flex: none; width: 52px; height: 52px; margin: -5px 2px -5px -4px; font-size: 14px; font-weight: 700; }
 .chon-dau { display: inline-flex; align-items: center; gap: 6px; color: var(--chu-mo); }
 .chon-dau select { font-weight: 600; color: var(--chu); }
 #tien-do { display: inline-flex; align-items: center; gap: 10px; margin-left: 8px; white-space: nowrap; }
@@ -302,7 +303,7 @@ table.bang.doc td.dai { min-width: 280px; max-width: 420px; }
 #goi-y { position: fixed; z-index: 300; max-width: 330px; background: var(--muc); color: #fff; border: 1px solid #fff; padding: 8px 11px; border-radius: 6px; font-size: 14px; line-height: 1.4; pointer-events: none; white-space: pre-wrap; }
 
 @media (max-width: 1200px) {
-  #tien-do .ray, .ten-trang { display: none; }
+  #tien-do .ray { display: none; }
   body { font-size: 14px; }
 }
 
@@ -535,7 +536,11 @@ button.cua-claude .hinh, #thanh-tren #nut-doan-dan .hinh { order: -1; }
 .nhan-ban.cu { background: #fff; color: var(--chu); border: 3px double var(--muc); padding: 0 6px; }
 .nhan-ban.chua { background: #fff; color: var(--chu-mo); border: 1.5px dashed var(--chu-mo); }
 .phu-ct .nhan-ban { margin-right: 3px; }
-@media (max-width: 1450px) { .ten-trang { display: none; } }
 .nut-nhom .nhan-ban { align-self: center; padding-left: 6px; padding-right: 6px; }
 .nut-nhom.bac-0:has(.nhan-ban) { flex-wrap: wrap; }
 .nut-nhom.bac-0:has(.nhan-ban) .ten-nhom { overflow: visible; }
+
+/* ---------- mất kết nối: báo rõ, khóa cả trang ---------- */
+#mat-ket-noi { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; padding: 13px 18px; background: var(--do); color: #fff; font-size: 17px; text-align: center; }
+#mat-ket-noi:not([hidden]) ~ #thanh-tren, #mat-ket-noi:not([hidden]) ~ #than { opacity: .5; }
+@media (max-width: 1450px) { #thanh-tren { gap: 7px; padding-left: 12px; padding-right: 12px; } #thanh-tren button { padding-left: 10px; padding-right: 10px; } #thanh-tren #nut-tong-duyet { padding: 9px 15px; } #chon-ky { max-width: 215px; } }

@@ -6,12 +6,18 @@
 <meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trang duyệt kế toán</title>
+<link rel="icon" href="icon.ico" sizes="any">
 <link rel="stylesheet" href="trang-duyet.css">
 </head>
 <body>
 
+<div id="mat-ket-noi" role="alert" hidden>
+  <strong>Trang duyệt đã tắt, nên chưa sửa tiếp được.</strong>
+  <span>Bấm đúp lại biểu tượng mở trang duyệt, trang này sẽ tự chạy tiếp.</span>
+  <span id="chua-luu-mat" hidden>Chỗ bạn vừa sửa chưa lưu được: đừng đóng trang này, nó sẽ tự lưu khi chạy lại.</span>
+</div>
 <header id="thanh-tren">
-  <strong class="ten-trang">Trang duyệt</strong>
+  <img class="ten-trang" src="icon.png" alt="Trang duyệt" title="Trang duyệt" width="52" height="52">
   <label class="chon-dau">Công ty <select id="chon-cong-ty"></select></label>
   <label class="chon-dau">Kỳ <select id="chon-ky"></select></label>
   <button id="nut-xoa" data-mo-menu><svg class="hinh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>Xóa…</button>

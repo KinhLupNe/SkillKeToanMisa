@@ -105,6 +105,8 @@ const S = {
   nhanThem: {}, // 'công ty|kỳ' -> lời nhắn đang gõ dở trong hộp đoạn dán
   nhatKy: {}, // ky -> [dòng chờ ghi]
   hangLuu: Promise.resolve(),
+  chuaLuu: new Set(), // "kỳ|mã" của các tờ chưa lưu được vì mất kết nối, lưu nốt khi có lại
+  matKetNoi: false,
   loc: {}, // bộ lọc của cây, chung cho cả chưa duyệt và đã duyệt: '' là lọc tổng, 'Mua hàng'… là lọc riêng phân hệ đó
   moLoc: null, // hộp lọc đang mở: { khoa, x, y }
   dsCay: [], // mọi chứng từ của các tháng đang hiện trên cây, chưa lọc
@@ -118,11 +120,19 @@ const S = {
 // ---------- gọi máy chủ ----------
 async function api(pt, duong, ts = {}, than) {
   const q = new URLSearchParams(ts).toString();
-  const r = await fetch(duong + (q ? '?' + q : ''), {
-    method: pt,
-    headers: pt === 'GET' ? {} : { 'X-Ke-Toan': '1', 'Content-Type': 'text/plain; charset=utf-8' },
-    body: than,
-  });
+  let r;
+  try {
+    r = await fetch(duong + (q ? '?' + q : ''), {
+      method: pt,
+      headers: pt === 'GET' ? {} : { 'X-Ke-Toan': '1', 'Content-Type': 'text/plain; charset=utf-8' },
+      body: than,
+    });
+  } catch (e) {
+    kiemTraKetNoi();
+    const loi = new Error('trang duyệt đã tắt hoặc mất kết nối');
+    loi.mang = true;
+    throw loi;
+  }
   let j = null;
   try {
     j = await r.json();
@@ -135,6 +145,77 @@ async function api(pt, duong, ts = {}, than) {
     throw loi;
   }
   return j;
+}
+
+// ---------- giữ kết nối với máy chủ ----------
+/* Máy chủ chạy ngầm và tự tắt khi không còn trang nào mở. Trang gửi nhịp đều đặn, và báo ngay khi đóng. */
+const NHIP = 20000;
+let maTrang = crypto.randomUUID();
+const goiTrang = (duong, them = {}) => fetch(`${duong}?id=${maTrang}`, { method: 'POST', headers: { 'X-Ke-Toan': '1' }, ...them });
+const nghi = (ms) => new Promise((xong) => setTimeout(xong, ms));
+let dangKiemTra = false;
+
+/* Gọi hỏng một lần chưa chắc là mất kết nối (máy vừa ngủ dậy): thử vài lần rồi mới báo, sau đó chờ tới khi có lại. */
+async function kiemTraKetNoi() {
+  if (dangKiemTra) return;
+  dangKiemTra = true;
+  for (let lan = 0; ; lan++) {
+    try {
+      await goiTrang('/api/nhip');
+      break;
+    } catch (e) {
+      if (lan === 2) datMatKetNoi(true);
+      await nghi(lan < 2 ? 1500 : 3000);
+    }
+  }
+  dangKiemTra = false;
+  if (S.matKetNoi) datMatKetNoi(false);
+  for (const khoa of [...S.chuaLuu]) {
+    const [ky, ma] = khoa.split('|');
+    S.chuaLuu.delete(khoa);
+    luuTo(ky, ma);
+  }
+}
+
+/* Mất kết nối thì khóa cả trang, để không ai gõ tiếp vào chỗ không lưu được. */
+function datMatKetNoi(mat) {
+  if (mat) {
+    dongMenuTinh();
+    dongHopLoc();
+    $('#menu-o').hidden = true;
+    if (document.activeElement) document.activeElement.blur(); // ô đang gõ dở vào hàng chờ lưu
+  }
+  S.matKetNoi = mat;
+  khoaPhiaSau();
+  veMatKetNoi();
+  if (!mat) baoTin('Đã kết nối lại, bạn làm tiếp được rồi.');
+}
+function veMatKetNoi() {
+  const hop = $('#mat-ket-noi');
+  hop.hidden = !S.matKetNoi;
+  $('#chua-luu-mat').hidden = !S.chuaLuu.size;
+}
+/* Phần phía sau bị khóa khi đang mở hộp thoại hoặc mất kết nối. */
+function khoaPhiaSau() {
+  const nen = $('#nen-hop');
+  for (const x of [$('#thanh-tren'), $('#than')]) x.inert = !nen.hidden || S.matKetNoi;
+  nen.inert = S.matKetNoi;
+}
+
+function giuKetNoi() {
+  const guiNhip = () => dangKiemTra || goiTrang('/api/nhip').catch(kiemTraKetNoi);
+  guiNhip();
+  setInterval(guiNhip, NHIP);
+  document.addEventListener('visibilitychange', () => document.hidden || guiNhip());
+  // keepalive: lời báo vẫn đi dù trang đã đóng, và mang được dấu nhận diện mà máy chủ đòi (sendBeacon thì không)
+  window.addEventListener('pagehide', () => goiTrang('/api/dong-trang', { keepalive: true }).catch(() => {}));
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    maTrang = crypto.randomUUID(); // mã cũ đã báo đóng
+    guiNhip();
+  });
+  // giữ một khóa để trình duyệt không cho tab nằm nền "ngủ đông", ngủ đông thì không gửi được nhịp
+  if (navigator.locks) navigator.locks.request('trang-duyet-' + maTrang, () => new Promise(() => {}));
 }
 
 // ---------- thông báo và hộp thoại ----------
@@ -1989,13 +2070,19 @@ async function luuTrangThai(ky) {
   const cho = S.nhatKy[ky];
   if (cho && cho.length) {
     S.nhatKy[ky] = [];
-    await api('POST', '/api/nhat-ky', { ct: S.ct, ky }, cho.join('\n'));
+    try {
+      await api('POST', '/api/nhat-ky', { ct: S.ct, ky }, cho.join('\n'));
+    } catch (e) {
+      S.nhatKy[ky] = [...cho, ...S.nhatKy[ky]]; // giữ lại để ghi ở lần lưu sau
+      throw e;
+    }
   }
 }
 
 /* Lưu chứng từ đang mở. Các lần lưu xếp hàng để không ghi chồng nhau. */
-function luu() {
-  const { ky, ma } = S.hien;
+const luu = () => luuTo(S.hien.ky, S.hien.ma);
+function luuTo(ky, ma) {
+  if (!S.ky[ky] || !S.ky[ky].docs.has(ma)) return S.hangLuu;
   const muc = S.ky[ky].docs.get(ma);
   $('#tinh-trang-luu').textContent = 'Đang lưu…';
   S.hangLuu = S.hangLuu.then(async () => {
@@ -2006,7 +2093,11 @@ function luu() {
       $('#tinh-trang-luu').textContent = 'Đã lưu ' + lucNayHien().slice(11);
     } catch (e) {
       $('#tinh-trang-luu').textContent = 'CHƯA LƯU ĐƯỢC';
-      if (e.message === 'da-thay-doi') {
+      if (e.mang) {
+        S.chuaLuu.add(`${ky}|${ma}`);
+        veMatKetNoi();
+        kiemTraKetNoi();
+      } else if (e.message === 'da-thay-doi') {
         S.nhatKy[ky] = []; // thay đổi chưa lưu thì không ghi vào nhật ký
         await hoi({
           tieuDe: 'Chứng từ vừa bị thay đổi ở nơi khác',
@@ -2925,7 +3016,7 @@ function ganTieuDiemHop() {
   });
   new MutationObserver(() => {
     // phần phía sau tạm khóa, để phím Tab không lọt ra ngoài hộp
-    for (const x of [$('#thanh-tren'), $('#than')]) x.inert = !nen.hidden;
+    khoaPhiaSau();
     if (!nen.hidden && !nen.contains(document.activeElement)) {
       const nut = $('.duoi button:last-child', nen);
       if (nut) nut.focus();
@@ -3087,10 +3178,11 @@ function ganSuKien() {
   if (rongNho) document.documentElement.style.setProperty('--rong-phai', rongNho);
 
   window.addEventListener('beforeunload', (e) => {
-    if ($('#tinh-trang-luu').textContent === 'Đang lưu…') e.preventDefault();
+    if ($('#tinh-trang-luu').textContent === 'Đang lưu…' || S.chuaLuu.size) e.preventDefault();
   });
 }
 
 ganSuKien();
 ganGoiY();
+giuKetNoi();
 khoiDong();

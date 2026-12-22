@@ -40,7 +40,7 @@ Không cần xin hết mọi mẫu ngay. Xin những mẫu người dùng hay d�
 
 Dòng "Thư mục dữ liệu" phải đúng dạng trên, đường dẫn đầy đủ từ ổ đĩa, viết trần không kèm dấu nháy: trang duyệt đọc dòng này để biết mở dữ liệu ở đâu.
 
-**e. Hỏi người dùng có muốn một lối tắt ngoài màn hình** để mở trang duyệt không. Nếu có, tạo lối tắt tên "Trang duyệt kế toán" trỏ tới `web/mo-trang-duyet.bat` trong thư mục skill. Rồi cho họ bấm thử một lần để chắc trang mở được.
+**e. Hỏi người dùng có muốn một lối tắt ngoài màn hình** để mở trang duyệt không. Nếu có, tạo lối tắt tên "Trang duyệt kế toán" bằng đúng đoạn lệnh trong `web/HUONG-DAN.md`, mục "Tạo lối tắt ngoài màn hình". Đừng tự viết cách khác và đừng trỏ lối tắt vào file `.bat`: đoạn lệnh đó cho trang chạy ngầm không hiện cửa sổ đen, gắn sẵn icon, và tránh được lỗi với tên người dùng có dấu. Rồi cho họ bấm thử một lần để chắc trang mở được, và nói cho họ biết: đóng trang là chương trình tự tắt, muốn mở lại thì bấm lối tắt.
 
 **f. Với mỗi công ty người dùng muốn làm, chạy phần 2.**
 
