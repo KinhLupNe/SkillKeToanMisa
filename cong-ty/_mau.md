@@ -6,6 +6,7 @@
 
 - Mã công ty (tên thư mục dữ liệu): 
 - Mã số thuế: 
+- Bản MISA thường dùng: <bản dùng ở kỳ gần nhất; mỗi kỳ vẫn hỏi lại>
 - Chế độ kế toán: 
 - Kỳ kê khai thuế giá trị gia tăng: 
 - Phương pháp tính giá xuất kho: 
@@ -70,7 +71,7 @@ Hóa đơn điều chỉnh, thay thế, hàng trả lại, chiết khấu, nhi�
 
 ## Rút từ dữ liệu cũ, chưa xác nhận
 
-Mỗi dòng kèm bằng chứng và mức độ (nhất quán, phần lớn, không rõ). Chỉ mức nhất quán được dùng để điền, với nguồn gốc `thoi-quen`. Mức còn lại phải hỏi.
+Mỗi dòng kèm bằng chứng và mức độ (nhất quán, phần lớn, không rõ). Mức nhất quán được dùng để điền với nguồn gốc `thoi-quen`. Mức phần lớn chỉ được điền ở dạng `de-xuat` và phải hỏi. Mức không rõ thì không điền, chỉ hỏi. Ghi vào mục này không cần hỏi trước.
 
 (chưa có)
 

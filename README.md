@@ -17,7 +17,8 @@ Lần đầu dùng, skill sẽ hỏi nơi đặt thư mục dữ liệu và xin 
 ## Tình trạng
 
 - Phần hướng dẫn cho Claude: đã có.
-- Trang duyệt (thư mục `web/`): chưa dựng. Khi chưa có trang duyệt, quy trình dừng ở cuối bước 1.
+- Trang duyệt (thư mục `web/`): đã có. Mở bằng cách bấm đúp `web/mo-trang-duyet.bat`. Chạy trên Windows, không cần cài thêm gì. Xem `web/HUONG-DAN.md`.
+- Chưa thử trọn quy trình với một kỳ thật từ đầu tới lúc nhập vào MISA.
 
 ## Các file
 
@@ -29,6 +30,9 @@ Lần đầu dùng, skill sẽ hỏi nơi đặt thư mục dữ liệu và xin 
 | `chung/dinh-dang-du-lieu.md` | Định dạng dữ liệu dùng chung với trang duyệt |
 | `chung/cap-nhat.md` | Ghi, sửa, xóa kinh nghiệm |
 | `cong-ty/_mau.md` | Khuôn file của từng công ty |
+| `web/` | Trang duyệt và file bấm đúp để mở |
+
+Trang duyệt dùng thư viện pdf.js của Mozilla (giấy phép Apache 2.0, kèm trong `web/lib/`).
 
 ## Lưu ý về dữ liệu khách hàng
 

@@ -29,9 +29,11 @@ Không ghi những việc chỉ đúng cho một chứng từ, hay những gì �
 
 ## Cách ghi
 
+Năm bước dưới đây áp dụng cho phần "Đã xác nhận" của file công ty và cho kinh nghiệm chung. Phần "Rút từ dữ liệu cũ, chưa xác nhận" thì ghi thẳng, không cần hỏi trước, vì nó chỉ ghi lại điều đã thấy kèm bằng chứng. Thêm một công ty vào mục lục cũng không cần hỏi lại.
+
 1. **Nói nguyên câu định ghi và cấp định ghi, rồi chờ người dùng đồng ý.** Ví dụ: "Tôi ghi cho công ty ABC: hóa đơn cước vận chuyển nhập bằng mẫu Mua dịch vụ, tài khoản chi phí 6422. Được không?" Người xác nhận phải là người làm kế toán của công ty đó.
 2. **Kiểm tra có trái với điều đã ghi không.** Nếu trái, hỏi: thay hẳn điều cũ, hay đây là ngoại lệ có điều kiện. Không để hai câu ngược nhau cùng nằm trong file.
-3. **Giữ bản trước khi sửa.** Chép file đang có vào `_sao-luu-so-tay/truoc-khi-sua/` trong thư mục dữ liệu, tên kèm ngày giờ.
+3. **Giữ bản trước khi sửa.** Khi sửa hoặc xóa một điều đã có (không phải khi chỉ thêm dòng mới), chép file đang có vào `_sao-luu-so-tay/truoc-khi-sua/` trong thư mục dữ liệu, tên kèm ngày giờ.
 4. **Ghi vào đúng mục của file**, mỗi điều một dòng, theo khuôn:
 
    ```
@@ -47,7 +49,7 @@ Không ghi những việc chỉ đúng cho một chứng từ, hay những gì �
 
 Thư mục skill có thể bị thay nguyên khi người dùng cài bản skill mới, và khi đó mọi kinh nghiệm ghi trong skill sẽ mất. Để không mất:
 
-- **Sau mỗi lần ghi**, chép `chung/cau-hinh.md`, `chung/kinh-nghiem-chung.md`, toàn bộ `cong-ty/` và toàn bộ `chung/mau-misa/` sang `<thư mục dữ liệu>/_sao-luu-so-tay/`, đè lên bản cũ ở đó.
+- **Sau mỗi lần ghi**, chép `chung/cau-hinh.md`, `chung/kinh-nghiem-chung.md`, toàn bộ `cong-ty/` và toàn bộ `chung/mau-misa/` (trừ `cong-ty/_mau.md` và các file `DOC-TRUOC.md`, là file đi kèm bản phát hành) sang `<thư mục dữ liệu>/_sao-luu-so-tay/`, giữ nguyên cây thư mục (`chung/…`, `cong-ty/…`), đè lên bản cũ ở đó.
 - **Mỗi lần được gọi**, nếu thư mục skill trông như mới cài (không có `chung/cau-hinh.md`) thì hỏi người dùng thư mục dữ liệu ở đâu. Nếu trong đó có `_sao-luu-so-tay/`, chép ngược về thư mục skill (trừ các thư mục con `truoc-khi-sua/` và `da-xoa/`) và báo cho người dùng đã khôi phục những công ty nào.
 - Nếu không ghi được vào thư mục skill (bị khóa), ghi thẳng vào `_sao-luu-so-tay/`, đọc từ đó ở các lần sau, và nói cho người dùng biết.
 
@@ -57,6 +59,8 @@ Thư mục skill có thể bị thay nguyên khi người dùng cài bản skill
 - **Xóa một công ty:** chỉ khi người dùng yêu cầu. Chép file công ty vào `_sao-luu-so-tay/da-xoa/` rồi mới xóa khỏi `cong-ty/` và `muc-luc.md`. Không đụng tới thư mục dữ liệu của công ty đó: xóa dữ liệu là việc người dùng tự làm trên trang duyệt.
 - **File công ty dài quá** (trên khoảng 300 dòng): gộp các dòng trùng ý, chuyển các quy tắc đã hết áp dụng xuống mục "Lịch sử" ở cuối file. Hỏi người dùng trước khi gộp.
 
-## Đổi bản MISA
+## Thêm bản MISA, đổi bản MISA
 
-Khi người dùng nâng cấp MISA, tệp mẫu có thể đổi cột. Xin tệp mẫu mới, so dòng tiêu đề với tệp đang có trong `chung/mau-misa/`, báo cho người dùng cột nào thêm, cột nào mất, rồi thay tệp và cập nhật `chung/cau-hinh.md`. Bản ghi chứng từ của các kỳ chưa xuất phải được rà lại theo tệp mẫu mới.
+- **Người dùng bắt đầu dùng thêm một bản MISA:** xin bộ mẫu của bản đó, chép vào `chung/mau-misa/<bản mới>/`, thêm tên bản vào `chung/cau-hinh.md`. Bộ mẫu của các bản đang có giữ nguyên.
+- **Một công ty chuyển sang bản khác:** các kỳ đã làm giữ bản cũ ghi trong `trang-thai` của chúng. Kỳ mới dùng bản người dùng chọn. So dòng tiêu đề của từng mẫu công ty đang dùng giữa hai bản, báo cho người dùng cột nào thêm, cột nào mất, rồi sửa mục "Bản MISA thường dùng" trong file công ty.
+- **Một bản MISA được cập nhật và mẫu đổi cột:** xin tệp mẫu mới, so với tệp đang có, báo chỗ khác, rồi thay tệp. Bản ghi chứng từ của các kỳ chưa xuất phải được rà lại theo tệp mẫu mới.

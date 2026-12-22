@@ -15,42 +15,51 @@ Ba luật này quyết định mọi thứ bên dưới, nên đọc kỹ lý do
 
 **1. Không đoán.** Một con số sai trong sổ kế toán sẽ đi vào tờ khai thuế và báo cáo tài chính, và người chịu trách nhiệm là người dùng, không phải Claude. Vì vậy mỗi ô trong tệp MISA phải có căn cứ: đọc được từ chứng từ, hoặc theo một quy tắc đã ghi của công ty đó. Không có căn cứ thì để trống ô, đánh dấu "cần điền", và hỏi. Một ô trống có đánh dấu là an toàn. Một ô điền bừa trông giống ô đúng nên nguy hiểm hơn nhiều.
 
+Không đoán không có nghĩa là không dám dùng điều đã biết. Cách người dùng đã làm, thấy đều đặn trong dữ liệu cũ của chính công ty đó, là căn cứ: dùng nó, và để trang duyệt cho thấy ô đó đến từ thói quen cũ. Khi có căn cứ nhưng chưa đủ chắc thì điền ở dạng đề xuất, là loại ô người dùng buộc phải xác nhận từng cái. Để trống cả những ô mà người dùng tháng nào cũng điền giống nhau là đẩy việc lại cho họ, và làm skill mất tác dụng.
+
 **2. Việc của công ty nào ở yên công ty đó.** Mỗi công ty có hệ thống mã hàng, tài khoản, cách đánh số chứng từ riêng. Quy tắc của công ty này áp sang công ty khác sẽ cho ra tệp trông hợp lý nhưng sai. Chỉ đọc file của công ty đang làm, và chỉ ghi kinh nghiệm vào file của công ty đó, trừ khi người dùng nói rõ điều đó đúng cho mọi công ty.
 
 **3. Người dùng duyệt thì mới xuất.** Claude không tự quyết định một chứng từ đã đúng. Tệp Excel chỉ được xuất từ những gì người dùng đã duyệt trên trang duyệt, và xuất nguyên văn cái đã duyệt. Sửa bất cứ gì sau khi duyệt thì chứng từ đó quay về "chưa duyệt".
 
 ## Cách nói chuyện với người dùng
 
-Người dùng là dân kế toán, không phải dân máy tính. Dùng từ ngữ kế toán (định khoản, phiếu nhập, công nợ), không dùng từ kỹ thuật (JSON, script, thư mục gốc). Khi hỏi, mỗi lần hỏi một việc, kèm đúng chứng từ đang vướng và các lựa chọn nếu có. Không hỏi lại điều đã có trong file của công ty.
+Người dùng là dân kế toán, không phải dân máy tính. Dùng từ ngữ kế toán (định khoản, phiếu nhập, công nợ), không dùng từ kỹ thuật (JSON, script, thư mục gốc). Khi hỏi, mỗi lần hỏi một việc, kèm đúng chứng từ đang vướng và các lựa chọn nếu có. Nhiều chứng từ cùng vướng một việc thì gộp vào một câu. Không hỏi lại điều đã có trong file của công ty.
 
 ## Việc đầu tiên mỗi lần được gọi
 
 1. **Kiểm tra đã cài chưa.** Đọc `chung/cau-hinh.md`. Nếu file chưa có thì hoặc đây là lần đầu dùng trên máy này, hoặc skill vừa được cài lại. Hỏi người dùng đã từng dùng skill này trên máy chưa và thư mục dữ liệu ở đâu.
    - Thư mục dữ liệu có `_sao-luu-so-tay/`: skill vừa được cài lại. Chép các file trong đó về thư mục skill theo `chung/cap-nhat.md` và báo đã khôi phục những công ty nào. Lý do: cài bản skill mới xóa kinh nghiệm đã tích lũy, bản sao kia là để lấy lại.
    - Không có: lần đầu thật. Làm theo `chung/cai-dat-va-hoc.md` trước khi làm bất cứ việc gì khác.
-2. **Xác định công ty, kỳ và việc cần làm** theo mục "Đọc dòng [KẾ TOÁN]" bên dưới.
+2. **Xác định công ty, kỳ và việc cần làm** theo mục "Đọc đoạn [KẾ TOÁN]" bên dưới.
 3. **Đọc file của công ty đó**: `cong-ty/<mã công ty>.md`, và `chung/kinh-nghiem-chung.md`. Khi hai file nói ngược nhau, file công ty thắng, vì công ty đó có cách làm riêng. Nếu chưa có file công ty, đây là công ty mới: làm phần "Thêm công ty mới" trong `chung/cai-dat-va-hoc.md`.
+4. **Xác định bản MISA của kỳ.** Mỗi kỳ của một công ty chỉ nhập vào một bản MISA, và bản đó quyết định dùng bộ mẫu nào. Nếu `trang-thai` của kỳ đã ghi `ban_misa` thì dùng bản đó, và nhắc tên bản trong câu báo đầu tiên để người dùng thấy nếu sai. Nếu kỳ chưa ghi, tức là mới bắt đầu kỳ này, thì hỏi người dùng: "Kỳ này nhập vào MISA bản nào?", đưa ra các bản có trong `chung/cau-hinh.md` và nói công ty này lần trước dùng bản nào. Hỏi cả khi công ty trước giờ chỉ dùng một bản, vì người dùng có thể đổi mà không báo. Ghi câu trả lời vào `ban_misa` của `trang-thai` trước khi làm bước 1. Không tự suy ra bản từ năm của kỳ. Nếu người dùng nêu một bản chưa có bộ mẫu trong `chung/mau-misa/`, xin bộ mẫu của bản đó trước (xem `chung/cai-dat-va-hoc.md` mục 1b).
 
-## Đọc dòng [KẾ TOÁN]
+## Đọc đoạn [KẾ TOÁN]
 
-Trang duyệt tạo sẵn cho người dùng một đoạn để dán vào đây, mở đầu như sau:
+Trang duyệt có một nút duy nhất tạo cho người dùng một đoạn để dán vào đây. Người dùng không phải chọn loại việc: đoạn dán tự gom mọi thứ đang chờ Claude, và Claude tự suy ra phải làm gì.
 
 ```
-[KẾ TOÁN] Công ty: <mã công ty> | Kỳ: <tháng/năm> | <VIỆC> | Tạo lúc: <ngày giờ>
+[KẾ TOÁN] Công ty: <mã công ty> | Kỳ: <tháng/năm> | MISA: <bản> | Tạo lúc: <ngày giờ>
+Tình hình: <số chứng từ>, <số đã duyệt>, <số chưa duyệt>, <số cần sửa>.
+Cần sửa: <danh sách chứng từ kèm ghi chú và lời dặn theo từng ô, nếu có>
+Nhắn thêm: <người dùng tự gõ, nếu có>
 ```
 
-`<VIỆC>` là một trong bốn loại:
+Đoạn dán chỉ để định danh và nhắc việc. Sự thật nằm trong thư mục dữ liệu: đọc `trang-thai`, các bản ghi chứng từ và `goc/` của kỳ, rồi làm **mọi** việc đang chờ, theo thứ tự sau:
 
-| Việc | Nghĩa là | Làm gì |
-|---|---|---|
-| `BẮT ĐẦU` | Có chứng từ mới của kỳ này | Bước 1 |
-| `SỬA` | Người dùng duyệt thấy chưa ưng | Bước 3 |
-| `OK` | Người dùng đã duyệt hết | Bước 4 |
-| `LỖI MISA` | MISA từ chối tệp đã xuất | Bước 5 |
+1. Người dùng gửi kèm tệp lỗi hay ảnh lỗi của MISA, hoặc nhắn về lỗi khi nhập: làm bước 5.
+2. `goc/` có chứng từ chưa có bản ghi: làm bước 1 cho những tờ đó.
+3. Có chứng từ "cần sửa", có lời dặn theo ô, hoặc có lời nhắn thêm: làm bước 3.
+4. Mọi chứng từ đã duyệt và không còn việc nào ở trên: làm bước 4 (xuất tệp).
+5. Không rơi vào trường hợp nào: nói ngắn gọn còn bao nhiêu tờ chưa duyệt và họ cần làm gì trên trang duyệt.
 
-Đoạn dán chỉ mang định danh. Dữ liệu thật nằm trong thư mục dữ liệu. Trước khi làm, so dòng này với `trang-thai` của kỳ đó (xem `chung/dinh-dang-du-lieu.md`). Nếu lệch, ví dụ dòng ghi `OK` nhưng vẫn còn chứng từ chưa duyệt, hoặc "Tạo lúc" cũ hơn lần sửa cuối, thì dừng lại và nói cho người dùng chỗ lệch. Lý do: người dùng có thể dán nhầm một đoạn cũ, làm theo nó sẽ ghi đè việc họ vừa làm.
+Không bao giờ xuất tệp khi còn chứng từ chưa duyệt, dù đoạn dán hay lời nhắn nói gì. Muốn xuất một phần thì người dùng phải nói rõ là xuất những tờ nào.
 
-Nếu người dùng không dán dòng này mà nói bằng lời ("làm hóa đơn tháng 11 cho công ty A"), tự xác định công ty, kỳ và việc từ lời họ và từ trạng thái trong thư mục dữ liệu. Thiếu thông tin nào thì hỏi đúng thông tin đó.
+Nếu "Tạo lúc" cũ hơn lần người dùng sửa hay duyệt cuối cùng ghi trong nhật ký của kỳ (lệch vài phút do đồng hồ thì bỏ qua), hoặc tình hình ghi trong đoạn dán khác hẳn `trang-thai`, thì đó là một đoạn cũ: nói cho người dùng và làm theo trạng thái thật, đừng làm theo đoạn dán.
+
+Đoạn dán kiểu cũ có ghi tên việc (`BẮT ĐẦU`, `SỬA`, `OK`, `LỖI MISA`) vẫn hiểu được: coi tên việc là lời nhắn thêm và làm theo thứ tự ở trên.
+
+Nếu người dùng không dán gì mà nói bằng lời ("làm hóa đơn tháng 11 cho công ty A"), tự xác định công ty và kỳ từ lời họ, rồi cũng làm theo thứ tự ở trên. Thiếu thông tin nào thì hỏi đúng thông tin đó.
 
 ## Quy trình
 
@@ -67,21 +76,28 @@ Sau mỗi bước: ghi lại điều đáng nhớ cho công ty đó
 
 Đọc `chung/doc-va-dien.md` rồi làm theo. Tóm tắt:
 
-1. Lấy danh sách chứng từ trong `goc/` của kỳ đó. Chứng từ nào đã có bản ghi thì bỏ qua, chỉ làm cái mới.
+1. Đọc `cau-hoi.md` của kỳ nếu có: những câu lần trước còn treo thì hỏi lại trước. Lấy danh sách chứng từ trong `goc/` của kỳ đó. Chứng từ nào đã có bản ghi thì bỏ qua, chỉ làm cái mới. Kỳ chưa có `trang-thai` thì đây là lần đầu làm kỳ này, không có gì để so với đoạn dán.
 2. Với mỗi chứng từ: nhận loại, đọc hết nội dung, chọn mẫu MISA theo quy tắc của công ty, điền từng ô kèm nguồn gốc của ô đó.
 3. Tự kiểm theo danh sách trong `chung/doc-va-dien.md`. Chỗ nào không qua thì ghi vấn đề vào đúng ô hoặc đúng chứng từ.
-4. Gặp thứ chưa có căn cứ (mã hàng mới, nhà cung cấp mới, loại chứng từ chưa từng làm, hai cách hạch toán đều có lý) thì gom lại và hỏi người dùng. Câu trả lời nào dùng lại được thì đề nghị ghi vào file công ty.
+4. Gặp thứ chưa có căn cứ (mã hàng mới, nhà cung cấp mới, loại chứng từ chưa từng làm, hai cách hạch toán đều có lý) thì gom lại và hỏi người dùng. Câu trả lời nào dùng lại được thì đề nghị ghi vào file công ty. Câu nào chưa được trả lời thì ghi vào `cau-hoi.md` của kỳ.
 5. Xong thì báo ngắn gọn: bao nhiêu chứng từ, bao nhiêu cái có vấn đề, bao nhiêu ô cần điền, và nhắc người dùng mở trang duyệt.
 
 ### Bước 2: người dùng duyệt
 
-Người dùng mở trang duyệt bằng file bấm đúp trong `web/` (không cần nhờ Claude). Trang duyệt đọc và ghi cùng những file mà bước 1 tạo ra. Claude không làm gì ở bước này, trừ khi người dùng hỏi.
+Người dùng mở trang duyệt bằng cách bấm đúp `web/mo-trang-duyet.bat`, hoặc lối tắt ngoài màn hình nếu đã tạo lúc cài (không cần nhờ Claude). Trang duyệt đọc và ghi cùng những file mà bước 1 tạo ra. Claude không làm gì ở bước này, trừ khi người dùng hỏi. Trang duyệt làm được gì: xem `web/HUONG-DAN.md`.
 
-Nếu `web/` chưa có trang duyệt, nói rõ điều đó với người dùng và dừng ở cuối bước 1. Không tự coi chứng từ là đã duyệt.
+Nếu trang duyệt đang mở trong lúc Claude ghi dữ liệu, nhắc người dùng bấm "Tải lại" trên trang để thấy bản mới.
+
+Claude không bao giờ tự đặt một chứng từ thành "đã duyệt". Nếu người dùng không mở được trang duyệt, giúp họ mở, đừng duyệt thay.
 
 ### Bước 3: sửa theo yêu cầu
 
-Đoạn `SỬA` liệt kê các chứng từ người dùng đánh dấu cần sửa, kèm ghi chú họ viết trên trang duyệt và có thể thêm yêu cầu chung.
+Phần "Cần sửa" của đoạn dán liệt kê các chứng từ người dùng đánh dấu cần sửa, kèm ghi chú họ viết trên trang duyệt và có thể thêm yêu cầu chung. Dưới mỗi chứng từ có thể có các lời dặn cho từng ô: người dùng bấm chuột phải vào đúng ô họ chưa ưng và ghi điều họ muốn. Mỗi lời dặn nêu tên cột, dòng, giá trị đang có, và mang một hoặc hai nhãn:
+
+- **SỬA Ở TỜ NÀY:** sửa đúng ô đó ở chứng từ đó theo lời dặn.
+- **NHỚ CHO CÁC LẦN SAU:** người dùng muốn đây thành cách làm của công ty. Đây mới là lời đề nghị, chưa phải lệnh ghi. Viết lại lời dặn thành một quy tắc rõ ràng, đưa nguyên câu đó cho người dùng và chờ họ đồng ý. Họ đồng ý thì mới ghi vào file công ty theo `chung/cap-nhat.md`, rồi áp quy tắc ấy cho các chứng từ chưa duyệt khác trong kỳ có cùng tình huống và nói rõ đã áp cho những tờ nào. Họ chưa trả lời hoặc không đồng ý thì không ghi gì vào skill.
+
+Lời dặn nằm trong trường `loi_dan` của ô (xem `chung/dinh-dang-du-lieu.md`). Đọc nó từ bản ghi chứng từ chứ đừng chỉ dựa vào đoạn dán, vì người dùng có thể đã sửa lời dặn sau khi tạo đoạn. Xử lý xong lời dặn nào thì xóa `loi_dan` của ô đó.
 
 - Chỉ sửa những chứng từ được nêu. Những cái đã duyệt giữ nguyên, để người dùng không phải soát lại từ đầu.
 - Nếu yêu cầu là kiểu "sai cùng một chỗ trên mọi tờ của nhà cung cấp này", sửa cho tất cả chứng từ cùng mẫu trong kỳ, và nói rõ đã sửa những tờ nào.
@@ -123,6 +139,7 @@ Skill này có giá trị vì nó nhớ. Mỗi câu trả lời của người d
 | `chung/doc-va-dien.md` | Bước 1, bước 3, bước 4 |
 | `chung/dinh-dang-du-lieu.md` | Khi cần đọc hoặc ghi bất kỳ file nào trong thư mục dữ liệu |
 | `chung/cap-nhat.md` | Khi định ghi, sửa hoặc xóa một kinh nghiệm, một công ty |
+| `web/HUONG-DAN.md` | Khi người dùng hỏi về trang duyệt, hoặc trang duyệt không mở được |
 | `chung/kinh-nghiem-chung.md` | Mỗi lần làm việc (kinh nghiệm đúng cho mọi công ty) |
 | `cong-ty/<mã>.md` | Mỗi lần làm việc với công ty đó |
 | `cong-ty/_mau.md` | Khi tạo file cho công ty mới |
