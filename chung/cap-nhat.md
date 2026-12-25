@@ -29,7 +29,7 @@ Không ghi những việc chỉ đúng cho một chứng từ, hay những gì �
 
 ## Cách ghi
 
-Năm bước dưới đây áp dụng cho phần "Đã xác nhận" của file công ty và cho kinh nghiệm chung. Phần "Rút từ dữ liệu cũ, chưa xác nhận" thì ghi thẳng, không cần hỏi trước, vì nó chỉ ghi lại điều đã thấy kèm bằng chứng. Thêm một công ty vào mục lục cũng không cần hỏi lại.
+Năm bước dưới đây áp dụng cho phần "Đã xác nhận" của file công ty và cho kinh nghiệm chung. Phần "Rút từ dữ liệu cũ, chưa xác nhận" thì ghi thẳng, không cần hỏi trước, vì nó chỉ ghi lại điều đã thấy kèm bằng chứng. Phần đó chỉ nhận điều thấy được trong dữ liệu cũ. Câu trả lời của người dùng trong lúc làm việc mà họ chưa đồng ý ghi thì không thuộc phần nào của file công ty: nó là căn cứ cho các chứng từ đang hỏi, và lời đề nghị ghi thì chờ trong `cau-hoi.md` của kỳ (xem `chung/doc-va-dien.md` mục 8). Thêm một công ty vào mục lục cũng không cần hỏi lại.
 
 1. **Nói nguyên câu định ghi và cấp định ghi, rồi chờ người dùng đồng ý.** Ví dụ: "Tôi ghi cho công ty ABC: hóa đơn cước vận chuyển nhập bằng mẫu Mua dịch vụ, tài khoản chi phí 6422. Được không?" Người xác nhận phải là người làm kế toán của công ty đó.
 2. **Kiểm tra có trái với điều đã ghi không.** Nếu trái, hỏi: thay hẳn điều cũ, hay đây là ngoại lệ có điều kiện. Không để hai câu ngược nhau cùng nằm trong file.

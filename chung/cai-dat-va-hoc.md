@@ -156,7 +156,6 @@ Chỉ hỏi những gì dữ liệu cũ không trả lời được. Thường l
 - Kỳ kê khai thuế giá trị gia tăng (tháng hay quý).
 - Phương pháp tính giá xuất kho.
 - Những loại chứng từ kỳ này mới có lần đầu.
-- Các thiết lập của công ty trên MISA mà công cụ nhập thử cần biết (xem `chung/doc-va-dien.md` mục 10b), khi máy có công cụ đó.
 - Mọi điều ở mức "phần lớn" và "không rõ" của mục 3c.
 
 Hỏi vào lúc cần, kèm chứng từ đang vướng. Đừng đưa ra một bảng hỏi dài trước khi bắt đầu.

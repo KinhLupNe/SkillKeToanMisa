@@ -67,7 +67,7 @@ Hóa đơn điều chỉnh, thay thế, hàng trả lại, chiết khấu, nhi�
 
 ### Thiết lập của công ty trên MISA
 
-Những điều công cụ nhập thử cần biết mà không tự nhìn được vào MISA (xem `chung/doc-va-dien.md` mục 10b): các thiết lập có hoặc không mà công cụ hỏi tới, ngày bắt đầu dùng dữ liệu, ngày khóa sổ kèm ngày người dùng cho biết. Chỉ ghi điều người dùng đã trả lời.
+Chỉ ghi khi công ty khác mặc định (mặc định là hạch toán bằng tiền Việt Nam, một hệ thống sổ; xem `chung/doc-va-dien.md` mục 10b), và các mốc ngày người dùng đã cho biết: ngày bắt đầu dùng dữ liệu, ngày khóa sổ kèm ngày họ nói. Chỉ ghi điều người dùng đã trả lời.
 
 (chưa có)
 
@@ -77,7 +77,7 @@ Những điều công cụ nhập thử cần biết mà không tự nhìn đư�
 
 ## Rút từ dữ liệu cũ, chưa xác nhận
 
-Mỗi dòng kèm bằng chứng và mức độ (nhất quán, phần lớn, không rõ). Mức nhất quán được dùng để điền với nguồn gốc `thoi-quen`. Mức phần lớn chỉ được điền ở dạng `de-xuat` và phải hỏi. Mức không rõ thì không điền, chỉ hỏi. Ghi vào mục này không cần hỏi trước.
+Mỗi dòng kèm bằng chứng và mức độ (nhất quán, phần lớn, không rõ). Mức nhất quán được dùng để điền với nguồn gốc `thoi-quen`. Mức phần lớn chỉ được điền ở dạng `de-xuat` và phải hỏi. Mức không rõ thì không điền, chỉ hỏi. Ghi vào mục này không cần hỏi trước. Mục này chỉ dành cho điều thấy trong dữ liệu cũ: câu trả lời của người dùng không ghi vào đây.
 
 (chưa có)
 

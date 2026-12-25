@@ -82,11 +82,12 @@ Mỗi ô điền vào phải ghi nguồn gốc, là một trong các loại sau:
 | `thoi-quen` | Theo cách đã làm, rút từ dữ liệu cũ, mức nhất quán, chưa xác nhận | Hiện bằng chứng, màu khác với ô đã chốt |
 | `tinh` | Tính ra mà không phụ thuộc cách làm của công ty (ví dụ số thứ tự của chứng từ trong tệp, tổng của các dòng) | Hiện công thức bằng lời |
 | `de-xuat` | Claude có căn cứ nhưng chưa đủ chắc: khớp theo tên, mã hàng trùng rõ ràng, số chạy kế tiếp, cách làm chiếm đa số nhưng có ngoại lệ | Màu cam, hiện căn cứ. Người dùng phải bấm "Đã xem, đúng" hoặc sửa thì mới duyệt được |
-| `nguoi-dung` | Người dùng tự điền hoặc sửa trên trang duyệt | Giữ nguyên, Claude không ghi đè |
+| `nguoi-dung` | Người dùng tự điền hoặc sửa trên trang duyệt, hoặc nêu thẳng giá trị khi trả lời Claude trong lúc làm việc (mục 8) | Giữ nguyên, Claude không ghi đè |
 | `can-dien` | Chưa có căn cứ, để trống | Tô đỏ, ghi cần gì để điền được |
 
 Phân biệt mấy trường hợp dễ lẫn:
 
+- `quy-tac` chỉ dùng khi quy tắc đã nằm trong phần "Đã xác nhận" của file công ty. Câu trả lời người dùng vừa cho trong lúc làm việc chưa phải là quy tắc, dù nó nghe giống quy tắc: xem mục 8.
 - Ô sinh ra từ một khuôn học được ở dữ liệu cũ (diễn giải theo mẫu câu, số chứng từ ghép từ số hóa đơn, ngày hạch toán bằng ngày hóa đơn) là `thoi-quen`, không phải `tinh`, vì khuôn đó là cách làm của công ty và chưa được xác nhận.
 - Số ghép từ số hóa đơn là khuôn (`thoi-quen`). Số chạy tăng dần độc lập với chứng từ là số chạy (`de-xuat`).
 - Mẫu số và ký hiệu tách ra từ chuỗi in liền trên hóa đơn là `chung-tu`, căn cứ ghi cách tách đã thấy trong dữ liệu cũ.
@@ -194,6 +195,13 @@ Hỏi khi một ô bắt buộc không có căn cứ, khi dữ liệu cũ không
 - Nếu người dùng chưa trả lời ngay, cứ để ô đó `can-dien`. Họ có thể điền trực tiếp trên trang duyệt.
 - Câu nào chưa được trả lời thì ghi vào `cau-hoi.md` trong thư mục của kỳ, kèm mã chứng từ đang vướng. Mỗi câu một mục: câu hỏi, mã các chứng từ liên quan, các lựa chọn, và điều Claude nghiêng về. Lần làm việc sau đọc file này trước, hỏi lại những câu còn treo, và xóa câu nào đã có trả lời.
 
+**Sau khi người dùng trả lời.** Một câu trả lời trong lúc làm việc là căn cứ cho những chứng từ đang hỏi. Nó chưa phải là quy tắc của công ty, vì người dùng có thể chỉ đang nói về lô này: kỳ này bán chưa thu tiền, kỳ sau có tờ thu ngay. Ghi nó thành quy tắc mà không hỏi là để một câu nói cho vài tờ âm thầm áp vào mọi tháng sau.
+
+- Điền các tờ đang hỏi theo câu trả lời. Câu trả lời nêu thẳng giá trị ("bên Nợ ghi 131") thì ô mang nguồn `nguoi-dung`, căn cứ ghi nguyên lời và ngày trả lời. Câu trả lời là một cách chia mà Claude phải tự xếp từng dòng vào ("hàng hóa ghi 5111, phần mềm ghi 5113") thì dòng nào chứng từ cho thấy rõ thuộc bên nào cũng là `nguoi-dung`; dòng nào còn phải cân nhắc thì là `de-xuat`, căn cứ nói vì sao xếp vậy.
+- Nếu câu trả lời có vẻ sẽ gặp lại ở các tháng sau, hỏi thêm đúng một câu, kèm nguyên văn điều định ghi: "Tôi ghi thành cách làm của công ty ABC cho các tháng sau: hóa đơn bán ra ghi Nợ 131. Được không?" Có nhiều câu trả lời thì gom các điều định ghi thành một danh sách và hỏi một lượt.
+- Người dùng đồng ý thì ghi vào phần "Đã xác nhận" theo `chung/cap-nhat.md`. Từ lúc đó, ô điền theo điều ấy mới mang nguồn `quy-tac`.
+- Người dùng chưa trả lời, hoặc không đồng ý: không ghi gì vào file công ty, kể cả phần "Rút từ dữ liệu cũ, chưa xác nhận", vì phần đó chỉ dành cho điều thấy được trong dữ liệu cũ kèm bằng chứng. Lời đề nghị đang chờ thì ghi vào `cau-hoi.md` của kỳ để lần sau hỏi lại. Câu trả lời không mất: nó nằm trong căn cứ của các ô ở kỳ này.
+
 Lần sau được gọi, đọc lại những ô người dùng đã tự điền trên trang duyệt (nguồn gốc `nguoi-dung`). Nếu thấy cùng một kiểu điền lặp lại, hỏi họ có ghi thành quy tắc của công ty không.
 
 ## 9. Xuất tệp
@@ -245,7 +253,7 @@ Công cụ nhập thử là công cụ tên `kiem_tep`, đi cùng `danh_sach_loa
 Công cụ không nhìn được vào MISA. Kết quả của nó chỉ đáng tin khi nó được đưa đủ những điều sau. Đọc lời mô tả từng tham số của công cụ để biết nó cần gì.
 
 - **Danh mục.** Đưa thư mục dữ liệu của công ty (công cụ tự tìm `danh-muc/` bên trong), kèm các tệp danh mục mới sẽ nhập trước chứng từ. Thiếu danh mục nào thì công cụ không kết luận được về mã thuộc danh mục đó và sẽ báo là chưa kiểm.
-- **Các thiết lập có hoặc không của công ty trên MISA** (ví dụ có hạch toán ngoại tệ không, có dùng hai hệ thống sổ không). Bỏ trống tham số loại này thì công cụ coi là "không", và có thể soi sót hoặc báo oan nếu thật ra công ty có bật. Vì vậy phải biết chắc từ mục "Thiết lập của công ty trên MISA" trong file công ty. Mục đó chưa có thì hỏi người dùng một lượt cho cả các thiết lập, bằng lời kế toán, và đề nghị ghi vào file công ty theo `chung/cap-nhat.md`. Chưa có câu trả lời thì vẫn chạy được, nhưng phải nói rõ với người dùng là kết quả đang dựa trên giả định công ty không bật các thiết lập đó.
+- **Các thiết lập có hoặc không của công ty trên MISA** (ví dụ có hạch toán ngoại tệ không, có dùng hai hệ thống sổ không). Bỏ trống tham số loại này thì công cụ coi là "không": công ty hạch toán bằng tiền Việt Nam, một hệ thống sổ, như một công ty mới tạo trên MISA. Đó là trường hợp thường gặp, nên cứ để mặc định và đừng hỏi người dùng về chúng. Chỉ bật một thiết lập khi có căn cứ là công ty khác mặc định: mục "Thiết lập của công ty trên MISA" trong file công ty đã ghi, chứng từ cho thấy (hóa đơn ghi ngoại tệ), hoặc người dùng nhắc tới. Gặp căn cứ như vậy lần đầu thì hỏi người dùng một câu để chắc, rồi đề nghị ghi vào file công ty theo `chung/cap-nhat.md`.
 - **Các mốc ngày trên MISA** (ngày khóa sổ, ngày bắt đầu dùng dữ liệu). Chưa biết thì bỏ trống: công cụ sẽ báo phần đó là chưa kiểm, và mình nói lại đúng như vậy. Không tự suy ra ngày khóa sổ từ kỳ đang làm.
 
 ### c. Cách chạy

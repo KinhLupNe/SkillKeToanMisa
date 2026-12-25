@@ -80,7 +80,7 @@ Sau mỗi bước: ghi lại điều đáng nhớ cho công ty đó
 2. Với mỗi chứng từ: nhận loại, đọc hết nội dung, chọn mẫu MISA theo quy tắc của công ty, điền từng ô kèm nguồn gốc của ô đó.
 3. Tự kiểm theo danh sách trong `chung/doc-va-dien.md`. Chỗ nào không qua thì ghi vấn đề vào đúng ô hoặc đúng chứng từ.
 4. Nhập thử theo mục 10 của `chung/doc-va-dien.md`, nếu máy có công cụ nhập thử cho đúng bản MISA của kỳ: công cụ soi tệp theo luật của MISA và chỉ ra ô nào MISA sẽ báo lỗi. Chỉ tự sửa lỗi cách ghi, là lỗi mà sửa xong giá trị vẫn y nguyên. Mọi lỗi khác ghi vào đúng ô và hỏi, không đổi giá trị để hết lỗi.
-5. Gặp thứ chưa có căn cứ (mã hàng mới, nhà cung cấp mới, loại chứng từ chưa từng làm, hai cách hạch toán đều có lý) thì gom lại và hỏi người dùng. Câu trả lời nào dùng lại được thì đề nghị ghi vào file công ty. Câu nào chưa được trả lời thì ghi vào `cau-hoi.md` của kỳ.
+5. Gặp thứ chưa có căn cứ (mã hàng mới, nhà cung cấp mới, loại chứng từ chưa từng làm, hai cách hạch toán đều có lý) thì gom lại và hỏi người dùng. Câu trả lời nào dùng lại được thì đề nghị ghi vào file công ty, kèm nguyên văn điều định ghi. Trước khi người dùng đồng ý, câu trả lời mới là căn cứ cho các tờ đang hỏi, chưa phải quy tắc của công ty. Câu nào chưa được trả lời thì ghi vào `cau-hoi.md` của kỳ.
 6. Xong thì báo ngắn gọn: bao nhiêu chứng từ, bao nhiêu cái có vấn đề, bao nhiêu ô cần điền, và nhắc người dùng mở trang duyệt.
 
 ### Bước 2: người dùng duyệt
