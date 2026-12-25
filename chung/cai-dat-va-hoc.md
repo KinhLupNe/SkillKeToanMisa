@@ -36,9 +36,12 @@ Không cần xin hết mọi mẫu ngay. Xin những mẫu người dùng hay d�
 - Các bản MISA đang dùng: <tên từng bản, ví dụ 2017, 2026>
 - Ngày cài: <ngày>
 - Các mẫu MISA đã có: <với mỗi bản, danh sách tệp trong chung/mau-misa/<bản>/>
+- Công cụ nhập thử: <bản nào soi bằng công cụ nào, ví dụ "2017: ke-toan-2017"; không có thì ghi "chưa có">
 ```
 
 Dòng "Thư mục dữ liệu" phải đúng dạng trên, đường dẫn đầy đủ từ ổ đĩa, viết trần không kèm dấu nháy: trang duyệt đọc dòng này để biết mở dữ liệu ở đâu.
+
+Dòng "Công cụ nhập thử": xem trong danh sách công cụ của phiên có công cụ `kiem_tep` nào không và lời mô tả của nó nói soi theo bản MISA nào (xem `chung/doc-va-dien.md` mục 10). Bản nào chưa có công cụ thì kỳ dùng bản đó không nhập thử được, và phải nói cho người dùng biết điều đó khi giao tệp.
 
 **e. Hỏi người dùng có muốn một lối tắt ngoài màn hình** để mở trang duyệt không. Nếu có, tạo lối tắt tên "Trang duyệt kế toán" bằng đúng đoạn lệnh trong `web/HUONG-DAN.md`, mục "Tạo lối tắt ngoài màn hình". Đừng tự viết cách khác và đừng trỏ lối tắt vào file `.bat`: đoạn lệnh đó cho trang chạy ngầm không hiện cửa sổ đen, gắn sẵn icon, và tránh được lỗi với tên người dùng có dấu. Rồi cho họ bấm thử một lần để chắc trang mở được, và nói cho họ biết: đóng trang là chương trình tự tắt, muốn mở lại thì bấm lối tắt.
 
@@ -153,6 +156,7 @@ Chỉ hỏi những gì dữ liệu cũ không trả lời được. Thường l
 - Kỳ kê khai thuế giá trị gia tăng (tháng hay quý).
 - Phương pháp tính giá xuất kho.
 - Những loại chứng từ kỳ này mới có lần đầu.
+- Các thiết lập của công ty trên MISA mà công cụ nhập thử cần biết (xem `chung/doc-va-dien.md` mục 10b), khi máy có công cụ đó.
 - Mọi điều ở mức "phần lớn" và "không rõ" của mục 3c.
 
 Hỏi vào lúc cần, kèm chứng từ đang vướng. Đừng đưa ra một bảng hỏi dài trước khi bắt đầu.

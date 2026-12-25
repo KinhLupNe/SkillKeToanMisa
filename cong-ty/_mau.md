@@ -65,6 +65,12 @@ Hóa đơn điều chỉnh, thay thế, hàng trả lại, chiết khấu, nhi�
 
 (chưa có)
 
+### Thiết lập của công ty trên MISA
+
+Những điều công cụ nhập thử cần biết mà không tự nhìn được vào MISA (xem `chung/doc-va-dien.md` mục 10b): các thiết lập có hoặc không mà công cụ hỏi tới, ngày bắt đầu dùng dữ liệu, ngày khóa sổ kèm ngày người dùng cho biết. Chỉ ghi điều người dùng đã trả lời.
+
+(chưa có)
+
 ### Yêu cầu riêng của kế toán
 
 (chưa có)

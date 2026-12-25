@@ -79,8 +79,9 @@ Sau mỗi bước: ghi lại điều đáng nhớ cho công ty đó
 1. Đọc `cau-hoi.md` của kỳ nếu có: những câu lần trước còn treo thì hỏi lại trước. Lấy danh sách chứng từ trong `goc/` của kỳ đó. Chứng từ nào đã có bản ghi thì bỏ qua, chỉ làm cái mới. Kỳ chưa có `trang-thai` thì đây là lần đầu làm kỳ này, không có gì để so với đoạn dán.
 2. Với mỗi chứng từ: nhận loại, đọc hết nội dung, chọn mẫu MISA theo quy tắc của công ty, điền từng ô kèm nguồn gốc của ô đó.
 3. Tự kiểm theo danh sách trong `chung/doc-va-dien.md`. Chỗ nào không qua thì ghi vấn đề vào đúng ô hoặc đúng chứng từ.
-4. Gặp thứ chưa có căn cứ (mã hàng mới, nhà cung cấp mới, loại chứng từ chưa từng làm, hai cách hạch toán đều có lý) thì gom lại và hỏi người dùng. Câu trả lời nào dùng lại được thì đề nghị ghi vào file công ty. Câu nào chưa được trả lời thì ghi vào `cau-hoi.md` của kỳ.
-5. Xong thì báo ngắn gọn: bao nhiêu chứng từ, bao nhiêu cái có vấn đề, bao nhiêu ô cần điền, và nhắc người dùng mở trang duyệt.
+4. Nhập thử theo mục 10 của `chung/doc-va-dien.md`, nếu máy có công cụ nhập thử cho đúng bản MISA của kỳ: công cụ soi tệp theo luật của MISA và chỉ ra ô nào MISA sẽ báo lỗi. Chỉ tự sửa lỗi cách ghi, là lỗi mà sửa xong giá trị vẫn y nguyên. Mọi lỗi khác ghi vào đúng ô và hỏi, không đổi giá trị để hết lỗi.
+5. Gặp thứ chưa có căn cứ (mã hàng mới, nhà cung cấp mới, loại chứng từ chưa từng làm, hai cách hạch toán đều có lý) thì gom lại và hỏi người dùng. Câu trả lời nào dùng lại được thì đề nghị ghi vào file công ty. Câu nào chưa được trả lời thì ghi vào `cau-hoi.md` của kỳ.
+6. Xong thì báo ngắn gọn: bao nhiêu chứng từ, bao nhiêu cái có vấn đề, bao nhiêu ô cần điền, và nhắc người dùng mở trang duyệt.
 
 ### Bước 2: người dùng duyệt
 
@@ -102,6 +103,7 @@ Lời dặn nằm trong trường `loi_dan` của ô (xem `chung/dinh-dang-du-li
 - Chỉ sửa những chứng từ được nêu. Những cái đã duyệt giữ nguyên, để người dùng không phải soát lại từ đầu.
 - Nếu yêu cầu là kiểu "sai cùng một chỗ trên mọi tờ của nhà cung cấp này", sửa cho tất cả chứng từ cùng mẫu trong kỳ, và nói rõ đã sửa những tờ nào.
 - Chứng từ nào sửa xong thì về "chưa duyệt". Ô nào người dùng đã tự sửa tay trên trang duyệt thì giữ nguyên giá trị của họ, trừ khi chính yêu cầu sửa nhắm vào ô đó.
+- Sửa xong thì nhập thử lại các mẫu có tờ vừa sửa (mục 10 của `chung/doc-va-dien.md`), nếu máy có công cụ.
 - Sửa xong, xem yêu cầu này có lặp lại ở tháng sau không. Nếu có, đề nghị ghi vào file công ty theo `chung/cap-nhat.md`.
 
 ### Bước 4: xuất tệp Excel
@@ -112,6 +114,7 @@ Làm theo phần "Xuất tệp" trong `chung/doc-va-dien.md`. Điểm chính:
 - Hỏi người dùng muốn lưu tệp ở đâu. Không tự chọn chỗ.
 - Mỗi mẫu MISA một tệp, đúng định dạng và đúng dòng tiêu đề của tệp mẫu người dùng đã đưa.
 - Danh mục mới (mã hàng, khách hàng, nhà cung cấp) xuất thành tệp riêng và nhắc người dùng nhập danh mục trước, chứng từ sau, vì MISA từ chối chứng từ dùng mã chưa tồn tại.
+- Nhập thử chính các tệp sắp giao nếu máy có công cụ, và báo đúng kết quả: nhập thử không thấy lỗi chỉ có nghĩa là MISA nhiều khả năng nhận tệp.
 - Nhắc người dùng chỉ bấm nhập khi MISA báo cả tệp hợp lệ.
 
 ### Bước 5: MISA báo lỗi
@@ -121,7 +124,7 @@ Người dùng gửi tệp lỗi hoặc ảnh chụp màn hình lỗi của MISA
 1. Tìm đúng dòng và cột MISA báo lỗi, đối chiếu với bản ghi chứng từ.
 2. Tra `cong-ty/<mã>.md` và `chung/kinh-nghiem-chung.md` xem lỗi này đã gặp chưa.
 3. Sửa. Nếu việc sửa làm đổi một ô người dùng đã duyệt, nói rõ đổi gì và đưa chứng từ đó về "chưa duyệt" để họ xem lại trên trang duyệt. Nếu chỉ đổi cách ghi (định dạng ngày, kiểu số) mà giá trị không đổi thì không cần duyệt lại.
-4. Xuất lại cả tệp.
+4. Nhập thử lại nếu máy có công cụ, rồi xuất lại cả tệp. MISA thật và nhập thử nói khác nhau thì MISA thật đúng: nói cho người dùng chỗ lệch đó.
 5. Ghi lỗi và cách sửa theo `chung/cap-nhat.md`: lỗi do cách làm riêng của công ty thì vào file công ty, lỗi do chính MISA (công ty nào cũng gặp) thì đề nghị ghi vào kinh nghiệm chung.
 
 ## Ghi nhớ cho lần sau
@@ -136,7 +139,7 @@ Skill này có giá trị vì nó nhớ. Mỗi câu trả lời của người d
 | File | Đọc khi nào |
 |---|---|
 | `chung/cai-dat-va-hoc.md` | Lần đầu dùng trên máy, thêm công ty mới, hoặc người dùng đưa thêm dữ liệu cũ để học |
-| `chung/doc-va-dien.md` | Bước 1, bước 3, bước 4 |
+| `chung/doc-va-dien.md` | Bước 1, bước 3, bước 4, bước 5 (mục 10 là nhập thử) |
 | `chung/dinh-dang-du-lieu.md` | Khi cần đọc hoặc ghi bất kỳ file nào trong thư mục dữ liệu |
 | `chung/cap-nhat.md` | Khi định ghi, sửa hoặc xóa một kinh nghiệm, một công ty |
 | `web/HUONG-DAN.md` | Khi người dùng hỏi về trang duyệt, hoặc trang duyệt không mở được |
