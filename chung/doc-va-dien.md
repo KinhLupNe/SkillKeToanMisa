@@ -254,12 +254,17 @@ Nhập thử chỉ biết luật của MISA. Nó không biết chứng từ ghi 
 
 ### a. Khi nào có nhập thử
 
-Công cụ nhập thử là công cụ tên `kiem_tep`, đi cùng `danh_sach_loai` và `xem_luat`, trong danh sách công cụ của phiên làm việc. Nó do một app kế toán cài trên máy cung cấp, nên máy có máy không. Mỗi công cụ soi theo luật của đúng một bản MISA, ghi ngay trong lời mô tả của nó.
+Công cụ nhập thử là công cụ tên `kiem_tep`, đi cùng `danh_sach_loai` và `xem_luat` (bộ nào ghi được log thì có thêm `ghi_log`). Mỗi bộ công cụ soi theo luật của đúng một bản MISA, ghi ngay trong lời mô tả của nó. Có hai nơi để lấy:
 
-Một máy có thể có nhiều công cụ nhập thử cùng lúc, mỗi bản MISA một bộ, ví dụ một bộ cho bản 2017 và một bộ cho bản 2026. Các bộ trùng tên công cụ, chỉ khác tên nơi cung cấp đứng trước (như `ke-toan-2017`, `ke-toan-2026`). Trước mỗi lần gọi, xem lại mình đang gọi đúng bộ của bản MISA của kỳ, kể cả khi gọi `danh_sach_loai` và `xem_luat`: mã loại và luật cột của bản này không dùng được cho bản kia. Các bộ cũng không giống hệt nhau về tham số và về những phần trả về, nên đọc lời mô tả của chính bộ đang dùng, đừng làm theo trí nhớ về bộ kia.
+- **Bộ soi kèm skill**, trong thư mục `cong-cu/`: có cho bản 2017 và bản 2026. Gọi qua file lệnh `cong-cu/goi-soi.ps1`, không phải cài hay đăng ký gì. Cách gọi: xem `cong-cu/DOC-TRUOC.md`.
+- **Trong danh sách công cụ của phiên làm việc**, nếu máy đã nối sẵn (do app kế toán trên máy cung cấp, hoặc do người dùng đã đăng ký bộ soi kèm skill). Các bộ trùng tên công cụ, chỉ khác tên nơi cung cấp đứng trước (như `ke-toan-2017`, `ke-toan-2026`).
+
+Hai nơi cho cùng tên công cụ, cùng tham số và cùng kết quả. Phiên có sẵn công cụ cho bản MISA của kỳ thì dùng nó cho gọn. Không có thì dùng bộ soi kèm skill của bản đó.
+
+Trước mỗi lần gọi, xem lại mình đang gọi đúng bộ của bản MISA của kỳ, kể cả khi gọi `danh_sach_loai` và `xem_luat`: mã loại và luật cột của bản này không dùng được cho bản kia. Các bộ cũng không giống hệt nhau về tham số và về những phần trả về, nên lần đầu dùng một bộ trong phiên thì đọc lời mô tả của chính bộ đó, đừng làm theo trí nhớ về bộ kia.
 
 - Chỉ dùng khi bản công cụ soi đúng là bản MISA của kỳ (`ban_misa`). Luật mỗi bản một khác, nên soi nhầm bản sẽ báo lỗi oan hoặc cho qua lỗi thật. Tên bản trong skill là do người dùng đặt, có thể không trùng với tên trong lời mô tả của công cụ: không chắc hai bên là một thì hỏi người dùng một lần, rồi ghi vào dòng "Công cụ nhập thử" của `chung/cau-hinh.md`.
-- Máy không có công cụ, hoặc không có công cụ cho bản của kỳ: bỏ qua mục này, ghi điều tự kiểm "Nhập thử theo luật MISA" là chưa kiểm được, và nói cho người dùng biết tệp chưa được soi trước. Đừng tự soi thay bằng trí nhớ về luật MISA, vì đó là đoán.
+- Không có bộ nào cho bản của kỳ (kỳ nhập vào một bản khác 2017 và 2026), hoặc máy không chạy được bộ soi: bỏ qua mục này, ghi điều tự kiểm "Nhập thử theo luật MISA" là chưa kiểm được, và nói cho người dùng biết tệp chưa được soi trước. Đừng tự soi thay bằng trí nhớ về luật MISA, vì đó là đoán.
 
 ### b. Những điều công cụ cần biết về công ty
 

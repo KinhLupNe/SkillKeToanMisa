@@ -18,7 +18,7 @@ Lần đầu dùng, skill sẽ hỏi nơi đặt thư mục dữ liệu và hỏ
 
 - Phần hướng dẫn cho Claude: đã có.
 - Trang duyệt (thư mục `web/`): đã có. Mở bằng cách bấm đúp `web/mo-trang-duyet.bat`. Chạy trên Windows, không cần cài thêm gì. Xem `web/HUONG-DAN.md`.
-- Nhập thử: nếu máy có công cụ `kiem_tep` (do app kế toán đi kèm cung cấp qua MCP, mỗi bản MISA một bộ công cụ, hiện có bộ cho bản 2017 và bộ cho bản 2026), skill soi tệp trước khi giao để biết MISA sẽ báo lỗi ở ô nào. Không có công cụ thì skill vẫn chạy như cũ và nói rõ là tệp chưa được soi.
+- Nhập thử: skill kèm sẵn bộ soi cho MISA 2017 và MISA 2026 (thư mục `cong-cu/`, chạy trên Windows, không phải cài gì). Skill soi tệp trước khi giao để biết MISA sẽ báo lỗi ở ô nào. Bản MISA khác chưa có bộ soi: skill vẫn chạy và nói rõ là tệp chưa được soi.
 - Chưa thử trọn quy trình với một kỳ thật từ đầu tới lúc nhập vào MISA.
 
 ## Các file
@@ -32,6 +32,7 @@ Lần đầu dùng, skill sẽ hỏi nơi đặt thư mục dữ liệu và hỏ
 | `chung/doc-ghi-excel.md` | Những chỗ dễ sai khi đọc và ghi tệp Excel |
 | `chung/cap-nhat.md` | Ghi, sửa, xóa kinh nghiệm |
 | `cong-ty/_mau.md` | Khuôn file của từng công ty |
+| `cong-cu/` | Bộ soi tệp theo luật MISA 2017 và 2026, dùng cho nhập thử |
 | `web/` | Trang duyệt và file bấm đúp để mở |
 
 Trang duyệt dùng thư viện pdf.js của Mozilla (giấy phép Apache 2.0, kèm trong `web/lib/`).

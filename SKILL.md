@@ -143,6 +143,7 @@ Skill này có giá trị vì nó nhớ. Mỗi câu trả lời của người d
 | `chung/dinh-dang-du-lieu.md` | Khi cần đọc hoặc ghi bất kỳ file nào trong thư mục dữ liệu |
 | `chung/doc-ghi-excel.md` | Khi cần đọc một tệp Excel hoặc ghi một tệp Excel (danh mục, dữ liệu cũ, tệp nhập thử, tệp giao) |
 | `chung/cap-nhat.md` | Khi định ghi, sửa hoặc xóa một kinh nghiệm, một công ty |
+| `cong-cu/DOC-TRUOC.md` | Khi cần gọi bộ soi kèm skill để nhập thử |
 | `web/HUONG-DAN.md` | Khi người dùng hỏi về trang duyệt, hoặc trang duyệt không mở được |
 | `chung/kinh-nghiem-chung.md` | Mỗi lần làm việc (kinh nghiệm đúng cho mọi công ty) |
 | `cong-ty/<mã>.md` | Mỗi lần làm việc với công ty đó |

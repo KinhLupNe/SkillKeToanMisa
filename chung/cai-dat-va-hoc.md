@@ -40,12 +40,12 @@ Không cần xin hết mọi mẫu ngay. Xin những mẫu người dùng hay d�
 - Các bản MISA đang dùng: <tên từng bản, ví dụ 2017, 2026>
 - Ngày cài: <ngày>
 - Các mẫu MISA đã có: <với mỗi bản, danh sách tệp trong chung/mau-misa/<bản>/>
-- Công cụ nhập thử: <bản nào soi bằng công cụ nào, ví dụ "2017: ke-toan-2017, 2026: ke-toan-2026"; bản nào không có thì ghi "chưa có">
+- Công cụ nhập thử: <bản nào soi bằng gì, ví dụ "2017: ke-toan-2017 (nối sẵn), 2026: bộ soi kèm skill"; bản nào không có thì ghi "chưa có">
 ```
 
 Dòng "Thư mục dữ liệu" phải đúng dạng trên, đường dẫn đầy đủ từ ổ đĩa, viết trần không kèm dấu nháy: trang duyệt đọc dòng này để biết mở dữ liệu ở đâu.
 
-Dòng "Công cụ nhập thử": xem trong danh sách công cụ của phiên có công cụ `kiem_tep` nào không và lời mô tả của nó nói soi theo bản MISA nào (xem `chung/doc-va-dien.md` mục 10). Bản nào chưa có công cụ thì kỳ dùng bản đó không nhập thử được, và phải nói cho người dùng biết điều đó khi giao tệp.
+Dòng "Công cụ nhập thử": bản 2017 và bản 2026 đã có bộ soi kèm skill trong `cong-cu/`. Xem thêm trong danh sách công cụ của phiên có công cụ `kiem_tep` nào nối sẵn không và lời mô tả của nó nói soi theo bản MISA nào (xem `chung/doc-va-dien.md` mục 10). Bản nào không có cả hai thì kỳ dùng bản đó không nhập thử được, và phải nói cho người dùng biết điều đó khi giao tệp.
 
 **e. Hỏi người dùng có muốn một lối tắt ngoài màn hình** để mở trang duyệt không. Nếu có, tạo lối tắt tên "Trang duyệt kế toán" bằng đúng đoạn lệnh trong `web/HUONG-DAN.md`, mục "Tạo lối tắt ngoài màn hình". Đừng tự viết cách khác và đừng trỏ lối tắt vào file `.bat`: đoạn lệnh đó cho trang chạy ngầm không hiện cửa sổ đen, gắn sẵn icon, và tránh được lỗi với tên người dùng có dấu. Rồi cho họ bấm thử một lần để chắc trang mở được, và nói cho họ biết: đóng trang là chương trình tự tắt, muốn mở lại thì bấm lối tắt.
 
