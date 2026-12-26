@@ -18,7 +18,7 @@ Lần đầu dùng, skill sẽ hỏi nơi đặt thư mục dữ liệu và xin 
 
 - Phần hướng dẫn cho Claude: đã có.
 - Trang duyệt (thư mục `web/`): đã có. Mở bằng cách bấm đúp `web/mo-trang-duyet.bat`. Chạy trên Windows, không cần cài thêm gì. Xem `web/HUONG-DAN.md`.
-- Nhập thử: nếu máy có công cụ `kiem_tep` (do app kế toán đi kèm cung cấp qua MCP, mỗi công cụ soi theo luật của một bản MISA), skill soi tệp trước khi giao để biết MISA sẽ báo lỗi ở ô nào. Không có công cụ thì skill vẫn chạy như cũ và nói rõ là tệp chưa được soi.
+- Nhập thử: nếu máy có công cụ `kiem_tep` (do app kế toán đi kèm cung cấp qua MCP, mỗi bản MISA một bộ công cụ, hiện có bộ cho bản 2017 và bộ cho bản 2026), skill soi tệp trước khi giao để biết MISA sẽ báo lỗi ở ô nào. Không có công cụ thì skill vẫn chạy như cũ và nói rõ là tệp chưa được soi.
 - Chưa thử trọn quy trình với một kỳ thật từ đầu tới lúc nhập vào MISA.
 
 ## Các file

@@ -36,7 +36,7 @@ Không cần xin hết mọi mẫu ngay. Xin những mẫu người dùng hay d�
 - Các bản MISA đang dùng: <tên từng bản, ví dụ 2017, 2026>
 - Ngày cài: <ngày>
 - Các mẫu MISA đã có: <với mỗi bản, danh sách tệp trong chung/mau-misa/<bản>/>
-- Công cụ nhập thử: <bản nào soi bằng công cụ nào, ví dụ "2017: ke-toan-2017"; không có thì ghi "chưa có">
+- Công cụ nhập thử: <bản nào soi bằng công cụ nào, ví dụ "2017: ke-toan-2017, 2026: ke-toan-2026"; bản nào không có thì ghi "chưa có">
 ```
 
 Dòng "Thư mục dữ liệu" phải đúng dạng trên, đường dẫn đầy đủ từ ổ đĩa, viết trần không kèm dấu nháy: trang duyệt đọc dòng này để biết mở dữ liệu ở đâu.

@@ -245,6 +245,8 @@ Nhập thử chỉ biết luật của MISA. Nó không biết chứng từ ghi 
 
 Công cụ nhập thử là công cụ tên `kiem_tep`, đi cùng `danh_sach_loai` và `xem_luat`, trong danh sách công cụ của phiên làm việc. Nó do một app kế toán cài trên máy cung cấp, nên máy có máy không. Mỗi công cụ soi theo luật của đúng một bản MISA, ghi ngay trong lời mô tả của nó.
 
+Một máy có thể có nhiều công cụ nhập thử cùng lúc, mỗi bản MISA một bộ, ví dụ một bộ cho bản 2017 và một bộ cho bản 2026. Các bộ trùng tên công cụ, chỉ khác tên nơi cung cấp đứng trước (như `ke-toan-2017`, `ke-toan-2026`). Trước mỗi lần gọi, xem lại mình đang gọi đúng bộ của bản MISA của kỳ, kể cả khi gọi `danh_sach_loai` và `xem_luat`: mã loại và luật cột của bản này không dùng được cho bản kia. Các bộ cũng không giống hệt nhau về tham số và về những phần trả về, nên đọc lời mô tả của chính bộ đang dùng, đừng làm theo trí nhớ về bộ kia.
+
 - Chỉ dùng khi bản công cụ soi đúng là bản MISA của kỳ (`ban_misa`). Luật mỗi bản một khác, nên soi nhầm bản sẽ báo lỗi oan hoặc cho qua lỗi thật. Tên bản trong skill là do người dùng đặt, có thể không trùng với tên trong lời mô tả của công cụ: không chắc hai bên là một thì hỏi người dùng một lần, rồi ghi vào dòng "Công cụ nhập thử" của `chung/cau-hinh.md`.
 - Máy không có công cụ, hoặc không có công cụ cho bản của kỳ: bỏ qua mục này, ghi điều tự kiểm "Nhập thử theo luật MISA" là chưa kiểm được, và nói cho người dùng biết tệp chưa được soi trước. Đừng tự soi thay bằng trí nhớ về luật MISA, vì đó là đoán.
 
@@ -254,6 +256,7 @@ Công cụ không nhìn được vào MISA. Kết quả của nó chỉ đáng t
 
 - **Danh mục.** Đưa thư mục dữ liệu của công ty (công cụ tự tìm `danh-muc/` bên trong), kèm các tệp danh mục mới sẽ nhập trước chứng từ. Thiếu danh mục nào thì công cụ không kết luận được về mã thuộc danh mục đó và sẽ báo là chưa kiểm.
 - **Các thiết lập có hoặc không của công ty trên MISA** (ví dụ có hạch toán ngoại tệ không, có dùng hai hệ thống sổ không). Bỏ trống tham số loại này thì công cụ coi là "không": công ty hạch toán bằng tiền Việt Nam, một hệ thống sổ, như một công ty mới tạo trên MISA. Đó là trường hợp thường gặp, nên cứ để mặc định và đừng hỏi người dùng về chúng. Chỉ bật một thiết lập khi có căn cứ là công ty khác mặc định: mục "Thiết lập của công ty trên MISA" trong file công ty đã ghi, chứng từ cho thấy (hóa đơn ghi ngoại tệ), hoặc người dùng nhắc tới. Gặp căn cứ như vậy lần đầu thì hỏi người dùng một câu để chắc, rồi đề nghị ghi vào file công ty theo `chung/cap-nhat.md`.
+- **Chế độ kế toán của công ty**, nếu công cụ có tham số chọn chế độ (ví dụ sổ theo Thông tư 133 hay Thông tư 99). Khác với các thiết lập ở trên, cái này không có mặc định an toàn: mỗi chế độ một hệ thống tài khoản và một bảng luật, chọn nhầm thì kết quả sai cả tệp mà trông vẫn hợp lý. Lấy từ dòng "Chế độ kế toán" trong file công ty. Dòng đó còn "(chưa có)" thì hỏi người dùng trước khi chạy, rồi đề nghị ghi vào file công ty.
 - **Các mốc ngày trên MISA** (ngày khóa sổ, ngày bắt đầu dùng dữ liệu). Chưa biết thì bỏ trống: công cụ sẽ báo phần đó là chưa kiểm, và mình nói lại đúng như vậy. Không tự suy ra ngày khóa sổ từ kỳ đang làm.
 
 ### c. Cách chạy
@@ -262,7 +265,7 @@ Công cụ không nhìn được vào MISA. Kết quả của nó chỉ đáng t
 2. Mỗi mẫu một tệp, gồm mọi chứng từ của kỳ dùng mẫu đó, kể cả tờ đã duyệt, vì có những luật so giữa các dòng với nhau (ví dụ trùng số chứng từ). Tờ đang chờ chọn mẫu thì chưa có dòng nào để soi. Nhớ dòng nào của tệp thuộc chứng từ nào, để đưa lỗi về đúng ô của đúng tờ.
 3. Tệp danh mục mới soi trước, tệp chứng từ soi sau, giống thứ tự người dùng sẽ nhập.
 4. Xem công cụ nhận tệp là loại gì. Nó tự nhận loại theo tên cột và trả về tên loại. Nếu loại đó không phải mẫu mình định nhập thì kết quả là của mẫu khác: tra đúng loại bằng `danh_sach_loai` rồi chạy lại với loại chỉ rõ. Không tìm được loại ứng với mẫu thì coi như chưa nhập thử được mẫu đó, và nói vậy.
-5. Đọc hết kết quả, không chỉ danh sách lỗi: lỗi của cả tệp, các cột công cụ không nhận ra, các tệp danh mục nó không đọc được, các cảnh báo, và những chỗ nó chưa kiểm được. Chỗ nào cho thấy công cụ hiểu tệp khác với ý mình thì xử lý chỗ đó trước rồi mới tin phần còn lại.
+5. Đọc hết kết quả, không chỉ danh sách lỗi: lỗi của cả tệp, các cột công cụ không nhận ra, các tệp danh mục nó không đọc được, các cảnh báo, các lưu ý (bản MISA nào có cột Lưu ý thì công cụ trả cả phần này), những chỗ nó chưa kiểm được, và những phép MISA còn soi mà công cụ không soi được. Chỗ nào cho thấy công cụ hiểu tệp khác với ý mình thì xử lý chỗ đó trước rồi mới tin phần còn lại. Tệp lỗi nhiều thì công cụ chỉ trả trước một phần và báo còn bao nhiêu: bộ nào có công cụ ghi log (`ghi_log`) thì cho nó ghi log đầy đủ ra một tệp ở thư mục tạm rồi đọc tệp đó, bộ nào không có thì sửa xong phần đã thấy rồi soi lại.
 6. Sửa những lỗi được tự sửa (mục d) rồi soi lại. Nhiều nhất 5 vòng. Khi chỉ còn những lỗi phải hỏi thì dừng ngay, vì soi thêm không làm chúng hết.
 
 ### d. Lỗi nào được tự sửa, lỗi nào phải hỏi
@@ -290,7 +293,8 @@ Không chắc một lỗi thuộc loại nào thì coi là phải hỏi.
 - **Lỗi phải hỏi:** ghi vào `van_de` của đúng ô, gồm nguyên văn câu MISA sẽ báo, giá trị đang có, và việc cần người dùng làm, kèm các giá trị cột đó nhận nếu `xem_luat` cho biết. `tom_tat` một câu ngắn, ví dụ "MISA 2017 không nhận thuế suất 8." Ô thành ô có vấn đề, nên người dùng phải xem nó trước khi duyệt được tờ đó. Những lỗi cùng bản chất thì gom thành một câu hỏi theo mục 8. Câu trả lời cho loại lỗi này thường dùng lại được ở các tháng sau (ví dụ bản MISA này không nhận một mức thuế suất thì người dùng ghi thế nào): đề nghị ghi theo `chung/cap-nhat.md`, và trong câu định ghi nói rõ nó áp dụng khi nhập vào bản MISA nào, vì bản khác có thể không có lỗi đó.
 - **Lỗi rơi vào tờ đã duyệt:** không đụng vào tờ đó. Nói cho người dùng biết lỗi gì ở tờ nào, họ quyết có mở lại không.
 - **Cảnh báo của công cụ** (chỗ MISA có thể chê nhưng chưa chắc): ghi vào `van_de` của ô như trên, và nói rõ là chưa chắc.
-- **Những chỗ công cụ chưa kiểm được:** gom lại, nói một lần trong câu báo cuối bước, không gắn vào từng tờ. Ví dụ: "Chưa soi được số chứng từ có trùng với số đã có trong MISA không, vì công cụ không nhìn được vào MISA."
+- **Lưu ý của MISA** (chỗ MISA nhắc nhưng vẫn nhận dòng đó, ví dụ mã số thuế có vẻ sai): không phải lỗi nhập, nên không chặn tệp, nhưng thường là dấu hiệu chứng từ hoặc danh mục có chuyện. Ghi vào `van_de` của ô kèm nguyên văn câu nhắc, nói rõ MISA vẫn nhận, và không tự sửa.
+- **Những chỗ công cụ chưa kiểm được, và những phép MISA còn soi mà công cụ không soi:** gom lại, nói một lần trong câu báo cuối bước, không gắn vào từng tờ. Ví dụ: "Chưa soi được số chứng từ có trùng với số đã có trong MISA không, vì công cụ không nhìn được vào MISA."
 - **Điều tự kiểm của từng chứng từ:** thêm một điều "Nhập thử theo luật MISA <bản>": qua khi không ô nào của tờ đó bị báo lỗi, không qua khi có, chưa kiểm được khi không chạy được nhập thử (ghi vì sao).
 - **Lỗi sai kiểu ghi đã tự sửa:** nói lại trong câu báo là đã đổi cách ghi ở cột nào. Nếu cột đó lần nào cũng phải ghi theo cách ấy thì đây là kinh nghiệm về chính MISA: đề nghị ghi theo `chung/cap-nhat.md`.
 
