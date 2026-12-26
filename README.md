@@ -29,6 +29,7 @@ Lần đầu dùng, skill sẽ hỏi nơi đặt thư mục dữ liệu và xin 
 | `chung/cai-dat-va-hoc.md` | Cài lần đầu, thêm công ty, học từ dữ liệu cũ |
 | `chung/doc-va-dien.md` | Đọc chứng từ, điền mẫu, tự kiểm, xuất tệp, nhập thử |
 | `chung/dinh-dang-du-lieu.md` | Định dạng dữ liệu dùng chung với trang duyệt |
+| `chung/doc-ghi-excel.md` | Những chỗ dễ sai khi đọc và ghi tệp Excel |
 | `chung/cap-nhat.md` | Ghi, sửa, xóa kinh nghiệm |
 | `cong-ty/_mau.md` | Khuôn file của từng công ty |
 | `web/` | Trang duyệt và file bấm đúp để mở |

@@ -22,6 +22,7 @@ Bảng khớp tên hàng, bảng khớp đối tượng và khung ô không nằ
 - Người dùng tự điền các ô `can-dien` theo cùng một cách nhiều lần.
 - Một yêu cầu ở bước sửa có tính lâu dài ("công ty này luôn…").
 - MISA báo lỗi và đã tìm ra nguyên nhân.
+- Một lần soát lại vừa bắt được chỗ sai mà danh sách tự kiểm chưa có, và chỗ sai đó có thể gặp lại.
 - Người dùng nói thẳng "nhớ điều này".
 - Học từ dữ liệu cũ cho ra điều mới, hoặc điều trái với cái đã ghi.
 

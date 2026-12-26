@@ -26,7 +26,7 @@ Không cần xin hết mọi mẫu ngay. Xin những mẫu người dùng hay d�
 - Các tệp Excel họ đã nhập vào MISA ở những tháng trước.
 - Sổ nhật ký chung, sổ chi tiết, danh mục xuất từ MISA.
 - Chứng từ gốc của những tháng đã làm xong.
-- Ghi chú, hướng dẫn, hoặc một skill khác mà họ đã viết để dặn Claude cách làm cho từng công ty. Đọc chúng như lời dặn của người dùng: chúng là kinh nghiệm đã được chắt lọc.
+- Ghi chú, hướng dẫn, hoặc một skill khác mà họ đã viết để dặn Claude cách làm cho từng công ty. Đọc chúng như lời dặn của người dùng: chúng là kinh nghiệm đã được chắt lọc. Nhưng một ghi chú như vậy thường được viết ra trong lúc làm cho một công ty, nên tài khoản, kho, cách đánh số, cách đặt mã trong đó là của công ty ấy, dù nó viết như điều chung. Đưa các điều đó vào bản tóm tắt của đúng công ty ấy để người dùng xác nhận (mục 3d), và hỏi trước khi dùng cho công ty khác. Phần nói về cách MISA nhận tệp thì hỏi người dùng nó thấy ở bản MISA nào.
 
 **d. Ghi `chung/cau-hinh.md`** với nội dung:
 
@@ -83,7 +83,7 @@ Một tệp trông giống danh mục nhưng không phải bản xuất từ MIS
 
 ### b. Rút ra những gì
 
-Đọc toàn bộ, đừng lấy mẫu. Với mỗi tệp đã nhập, xem từng cột:
+Đọc toàn bộ, đừng lấy mẫu. Những chỗ dễ đọc sai một tệp Excel: xem `chung/doc-ghi-excel.md`. Với mỗi tệp đã nhập, xem từng cột:
 
 - **Mẫu nào dùng cho việc gì.** Hóa đơn mua hàng hóa vào mẫu nào, mua dịch vụ vào mẫu nào, chi phí lặt vặt vào mẫu nào, bán hàng vào mẫu nào, thu chi qua ngân hàng vào mẫu nào.
 - **Cột có giá trị cố định.** Cột nào mọi dòng đều cùng một giá trị (kho, tài khoản kho, tài khoản công nợ, tài khoản thuế, các cột mã số như hình thức mua hàng, phương thức thanh toán). Đây là mặc định của công ty.

@@ -124,7 +124,7 @@ Người dùng gửi tệp lỗi hoặc ảnh chụp màn hình lỗi của MISA
 1. Tìm đúng dòng và cột MISA báo lỗi, đối chiếu với bản ghi chứng từ.
 2. Tra `cong-ty/<mã>.md` và `chung/kinh-nghiem-chung.md` xem lỗi này đã gặp chưa.
 3. Sửa. Nếu việc sửa làm đổi một ô người dùng đã duyệt, nói rõ đổi gì và đưa chứng từ đó về "chưa duyệt" để họ xem lại trên trang duyệt. Nếu chỉ đổi cách ghi (định dạng ngày, kiểu số) mà giá trị không đổi thì không cần duyệt lại.
-4. Nhập thử lại nếu máy có công cụ, rồi xuất lại cả tệp. MISA thật và nhập thử nói khác nhau thì MISA thật đúng: nói cho người dùng chỗ lệch đó.
+4. Nhập thử lại nếu máy có công cụ, rồi xuất lại cả tệp. Trước khi ghi đè, xem người dùng có sửa tay trong tệp đã giao không (phần "Khi xuất lại" ở mục 9 của `chung/doc-va-dien.md`). MISA thật và nhập thử nói khác nhau thì MISA thật đúng: nói cho người dùng chỗ lệch đó.
 5. Ghi lỗi và cách sửa theo `chung/cap-nhat.md`: lỗi do cách làm riêng của công ty thì vào file công ty, lỗi do chính MISA (công ty nào cũng gặp) thì đề nghị ghi vào kinh nghiệm chung.
 
 ## Ghi nhớ cho lần sau
@@ -141,6 +141,7 @@ Skill này có giá trị vì nó nhớ. Mỗi câu trả lời của người d
 | `chung/cai-dat-va-hoc.md` | Lần đầu dùng trên máy, thêm công ty mới, hoặc người dùng đưa thêm dữ liệu cũ để học |
 | `chung/doc-va-dien.md` | Bước 1, bước 3, bước 4, bước 5 (mục 10 là nhập thử) |
 | `chung/dinh-dang-du-lieu.md` | Khi cần đọc hoặc ghi bất kỳ file nào trong thư mục dữ liệu |
+| `chung/doc-ghi-excel.md` | Khi cần đọc một tệp Excel hoặc ghi một tệp Excel (danh mục, dữ liệu cũ, tệp nhập thử, tệp giao) |
 | `chung/cap-nhat.md` | Khi định ghi, sửa hoặc xóa một kinh nghiệm, một công ty |
 | `web/HUONG-DAN.md` | Khi người dùng hỏi về trang duyệt, hoặc trang duyệt không mở được |
 | `chung/kinh-nghiem-chung.md` | Mỗi lần làm việc (kinh nghiệm đúng cho mọi công ty) |

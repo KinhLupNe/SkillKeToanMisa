@@ -28,6 +28,8 @@ Gặp loại chứng từ công ty này chưa từng làm (file công ty không 
 - **Tệp có chữ thật** (bôi đen được): lấy chữ trực tiếp từ tệp. Cách này cho đúng từng ký tự.
 - **Tệp là ảnh chụp hoặc scan**: đọc bằng mắt. Mọi ô lấy từ cách này ghi `doc_tu_anh` để trang duyệt nhắc người dùng soát kỹ hơn. Chữ số dễ nhầm (0 và 8, 1 và 7, 3 và 8, dấu chấm và dấu phẩy) thì ghi vấn đề vào ô khi không chắc.
 - Tự xác định tệp thuộc loại nào cho từng tệp, vì trong cùng một kỳ có thể lẫn cả hai.
+- **Chữ lấy ra bị hỏng** (ký tự lạ, mất dấu tiếng Việt, các con số dính vào nhau, thiếu hẳn một vùng): tệp có chữ nhưng ghi chữ không chuẩn. Phần nào hỏng thì đọc phần đó bằng mắt trên ảnh của trang và ghi `doc_tu_anh` như với ảnh scan. Không đoán ký tự hỏng là ký tự gì.
+- **Có kèm tệp XML của hóa đơn điện tử:** tệp XML là dữ liệu của chính hóa đơn, bản PDF là bản in ra từ nó. Trong XML từng trường đã tách sẵn và đúng từng ký tự, nên lấy giá trị từ XML. Bản PDF vẫn là `tep_goc`, để trang duyệt hiện ảnh và khoanh khung. Ghép XML với PDF theo người bán, ký hiệu và số hóa đơn, không theo tên tệp. So tiền hàng, tiền thuế và tổng thanh toán của hai tệp; lệch nhau thì ghi vấn đề mức chứng từ và không tự chọn bên nào. XML của một tờ đã có bản ghi, kể cả tờ nằm trong `da-bo/`, không phải là chứng từ mới. Tờ chỉ có XML mà không có bản PDF thì trang duyệt không có ảnh để hiện: xin người dùng bản PDF của tờ đó, và ghi vào `cau-hoi.md` nếu chưa có ngay.
 
 Đọc hết mọi thứ có trên chứng từ và lưu vào phần "đọc thô" của bản ghi, kể cả những trường không vào MISA. Lý do: khi người dùng đổi một quy tắc hạch toán, Claude sinh lại dòng MISA từ phần đọc thô mà không phải đọc lại chứng từ, và các trường phụ được dùng để tự kiểm.
 
@@ -114,7 +116,8 @@ Lưu ý khi chép từ chứng từ:
 
 **Khách hàng, nhà cung cấp:** tra theo thứ tự sau.
 
-1. Mã số thuế có trong bảng khớp hoặc danh mục: dùng mã đó.
+1. Mã số thuế có trong bảng khớp hoặc danh mục: dùng mã đó. So mã số thuế theo các chữ số, bỏ dấu gạch, dấu chấm và dấu cách, vì cùng một mã số thuế mỗi nơi viết một kiểu (mã chi nhánh `0100000000-001` có nơi lưu thành `0100000000001`). Mã 10 số và mã 13 số có cùng 10 số đầu là hai mã khác nhau: không tự coi là một. Danh mục chỉ có mã của bên kia thì nêu ra để người dùng quyết.
+   Một mã số thuế ứng với nhiều mã trong danh mục: điền mã có tên trùng với tên trên chứng từ ở dạng `de-xuat`, căn cứ nêu cả các mã còn lại. Không mã nào trùng tên rõ ràng thì hỏi.
 2. Không khớp được theo mã số thuế (bảng khớp không có mã số thuế, hoặc đối tượng không có mã số thuế) nhưng tên trùng với đúng một đối tượng đã có: điền mã đó ở dạng `de-xuat`, căn cứ ghi "trùng tên, chưa đối chiếu được mã số thuế". Tên hay bị viết khác nhau, nên đây chỉ là đề xuất.
 3. Không có gì khớp: đối tượng mới. Đặt mã theo quy ước của công ty nếu quy ước đó rõ, ở dạng `de-xuat`. Quy ước chưa rõ thì để `can-dien` và hỏi. Đưa vào danh sách "danh mục mới cần tạo".
 
@@ -128,6 +131,8 @@ Một đơn vị có thể vừa là khách hàng vừa là nhà cung cấp. Dù
 4. Không có gì gần: mặt hàng mới. Điền mã theo quy ước đặt mã của công ty ở dạng `de-xuat` nếu quy ước đó rõ, không rõ thì để `can-dien`. Đưa vào danh sách "danh mục mới cần tạo".
 
 Chưa có danh mục nào của công ty thì không tra được: ghi `tinh_trang` là `chua-tra-duoc`, đừng ghi là mới.
+
+Khi tìm một mặt hàng trong danh mục, so tên sau khi bỏ qua khác biệt về dấu, chữ hoa chữ thường, dấu cách, dấu gạch và chỗ viết liền, vì cùng một mặt hàng mỗi hóa đơn gõ một kiểu. Cách so này chỉ để tìm ra ứng viên: kết quả vẫn là `de-xuat` theo bước 2 hoặc bước 3, không chắc như bảng khớp ở bước 1. Mã mới định đặt cũng so theo cách này với các mã đã có, để không tạo ra một mã chỉ khác mã cũ ở một dấu cách.
 
 Vì sao không tự gộp: gộp hai mặt hàng khác nhau vào một mã làm sai số lượng tồn kho và giá vốn của cả hai, và rất khó gỡ sau khi đã nhập. Tách thừa thì dễ sửa hơn nhiều.
 
@@ -210,7 +215,7 @@ Làm khi mọi chứng từ của kỳ đã duyệt và không còn việc sửa
 
 1. Kiểm lại: mọi chứng từ của kỳ ở trạng thái "đã duyệt", không còn ô `can-dien` ở cột bắt buộc. Còn thì dừng và nêu tên chứng từ.
 2. Hỏi người dùng nơi lưu.
-3. Với mỗi mẫu MISA có dữ liệu, tạo một tệp bằng cách chép tệp mẫu trong `chung/mau-misa/<bản>/` rồi điền các dòng vào dưới dòng tiêu đề. Chép từ tệp mẫu để giữ đúng tên sheet, tên cột, thứ tự cột và định dạng tệp. Nếu tệp mẫu của người dùng đang chứa dữ liệu cũ, chỉ giữ dòng tiêu đề.
+3. Với mỗi mẫu MISA có dữ liệu, tạo một tệp bằng cách chép tệp mẫu trong `chung/mau-misa/<bản>/` rồi điền các dòng vào dưới dòng tiêu đề. Chép từ tệp mẫu để giữ đúng tên sheet, tên cột, thứ tự cột và định dạng tệp. Nếu tệp mẫu của người dùng đang chứa dữ liệu cũ, chỉ giữ dòng tiêu đề. Cách ghi từng ô cho đúng kiểu: xem `chung/doc-ghi-excel.md`.
 4. Xuất nguyên văn giá trị trong bản ghi đã duyệt. Không tính lại, không làm đẹp, không sửa chính tả ở bước này. Lý do: cái người dùng đã duyệt phải đúng là cái vào MISA. Ngoại lệ duy nhất là cột số thứ tự chứng từ trong tệp (như "STT Hóa đơn"): đánh lại theo thứ tự thật của tệp xuất, vì nó phụ thuộc vào những chứng từ nào nằm trong tệp.
 5. Sắp các dòng theo ngày rồi theo số chứng từ, các dòng của cùng một chứng từ đi liền nhau.
 6. **Tệp danh mục đi kèm.** MISA từ chối chứng từ dùng một mã nó chưa có, nên trước khi giao tệp chứng từ phải chắc mọi mã đã có hoặc sẽ được nhập trước.
@@ -223,7 +228,7 @@ Làm khi mọi chứng từ của kỳ đã duyệt và không còn việc sửa
    - **Khách hàng và nhà cung cấp dùng chung một bảng mã trong MISA.** Một đơn vị vừa mua vừa bán chỉ được xuất ở một tệp danh mục, và bật cột đánh dấu vai trò còn lại ("Là nhà cung cấp" ở tệp khách hàng, hoặc "Là khách hàng" ở tệp nhà cung cấp). Xuất nó ở cả hai tệp thì tệp nhập sau bị báo "mã đã tồn tại".
    - **Đơn vị tính cũng là mã phải có sẵn.** Liệt kê các đơn vị tính mà tệp dùng tới và nhắc người dùng thêm những đơn vị MISA chưa có (ví dụ Chuyến, Tháng, Vỉ) trước khi nhập danh mục hàng hóa.
    - **Soát giới hạn của từng cột trước khi giao tệp**, theo đúng bản MISA của kỳ (dùng bảng tra cứu quy tắc cột trong thư mục mẫu của bản đó nếu có): độ dài tối đa (tên hàng thường 255 ký tự, mã 25 ký tự), các giá trị cột nhận (thuế suất, các cột 0/1). Chỗ nào vượt thì đưa cho người dùng quyết ở bước duyệt, đừng tự cắt hay tự đổi lúc xuất. Bản MISA cũ có thể không nhận mức thuế suất mới: gặp vậy thì báo, không đổi thuế suất của hóa đơn.
-7. Mở lại từng tệp vừa xuất và đếm: số dòng, tổng tiền hàng, tổng tiền thuế có bằng tổng của các bản ghi đã duyệt không. Báo ba con số đó cho người dùng.
+7. Mở lại từng tệp vừa xuất và so với các bản ghi đã duyệt: số dòng, tổng tiền hàng, tổng tiền thuế, và từng ô của các cột mã, số hóa đơn, mã số thuế, ngày. Excel hay tự đổi giá trị lúc ghi (chuỗi toàn chữ số mất số 0 ở đầu, ngày bị đảo ngày với tháng) mà ba con số tổng không bắt được. Báo ba con số tổng cho người dùng.
 8. Nhập thử chính các tệp sắp giao, cả tệp danh mục lẫn tệp chứng từ, theo mục 10. Tệp sạch hay còn chỗ nào thì nói đúng như kết quả, đừng nói tệp "đã đúng".
 9. Ghi vào `trang-thai` của kỳ: đã xuất, lúc nào, những tệp nào.
 10. Dặn người dùng cách nhập, theo đúng hộp Nhập khẩu của MISA:
@@ -232,6 +237,12 @@ Làm khi mọi chứng từ của kỳ đã duyệt và không còn việc sửa
    - Chọn sheet chứa dữ liệu, dòng tiêu đề là dòng 1, phương thức "Nhập khẩu thêm mới".
    - Ở bước ghép dữ liệu, các cột sẽ tự khớp vì tệp dùng đúng tên cột của tệp mẫu. Cột nào MISA không tự khớp thì báo lại.
    - Chỉ bấm nhập khi bước kiểm tra dữ liệu báo cả tệp hợp lệ. MISA báo lỗi thì gửi tệp lỗi hoặc ảnh màn hình lại.
+
+**Khi xuất lại** (sau bước 5, hoặc sau khi người dùng mở lại một tờ đã duyệt):
+
+- Trước khi ghi đè, so tệp đang nằm ở nơi người dùng lưu với các bản ghi. Người dùng có thể đã sửa tay ngay trong tệp Excel trước khi nhập. Chỗ nào tệp khác bản ghi là chỗ họ đã sửa: nêu từng chỗ và hỏi có đưa vào bản ghi không. Đưa vào thì ô mang nguồn `nguoi-dung` và làm như mọi lần sửa một tờ đã duyệt. Xuất lại mà không hỏi là xóa mất phần họ đã sửa.
+- Tệp đang mở trong Excel thì không ghi được. Nhờ người dùng đóng tệp rồi ghi lại đúng tệp đó. Không lưu sang một tên khác để lách: hai tệp gần giống nhau nằm cạnh nhau thì sớm muộn cũng có lần nhập nhầm tệp cũ.
+- Ở nơi người dùng lấy tệp để nhập, mỗi mẫu của kỳ chỉ để một tệp. Bản trước đó nằm trong `xuat/` của kỳ.
 
 Khi người dùng báo đã nhập xong, ghi kỳ đó là "đã vào MISA", cập nhật số chứng từ cuối cùng và bảng khớp tên hàng vào file và thư mục của công ty, thêm các mã danh mục vừa tạo vào `danh-muc/` (để kỳ sau không xuất lại), rồi chạy phần "Học thêm về sau" trong `chung/cai-dat-va-hoc.md`.
 
