@@ -1,6 +1,6 @@
 # Cài lần đầu, thêm công ty mới, và học từ dữ liệu cũ
 
-Skill được phát hành ở dạng sạch: không có công ty nào, không có tệp mẫu nào. Mọi thứ riêng của người dùng được tạo ra trên máy họ, phần lớn bằng cách đọc những gì họ đã làm trước đó, chứ không bằng cách hỏi dồn.
+Skill được phát hành ở dạng sạch: không có công ty nào. Nó kèm sẵn bộ tệp mẫu gốc của hai bản MISA (2017 và 2026), ngoài ra không có gì của ai. Mọi thứ riêng của người dùng được tạo ra trên máy họ, phần lớn bằng cách đọc những gì họ đã làm trước đó, chứ không bằng cách hỏi dồn.
 
 ## Mục lục
 
@@ -15,7 +15,11 @@ Làm khi `chung/cau-hinh.md` chưa tồn tại.
 
 **a. Hỏi nơi đặt thư mục dữ liệu.** Đây là nơi chứa chứng từ, danh mục và kết quả của mọi công ty. Người dùng chọn, không tự chọn. Nếu họ đã có sẵn một thư mục làm việc chia theo công ty thì dùng luôn thư mục đó và làm quen với cách họ đang sắp xếp, đừng bắt họ sắp lại.
 
-**b. Hỏi các bản MISA đang dùng và xin tệp mẫu nhập khẩu của từng bản.** Một kế toán có thể làm trên nhiều bản MISA cùng lúc, ví dụ công ty này trên bản 2017, công ty kia trên bản 2026. Hỏi người dùng đang dùng những bản nào. Với mỗi bản, xin các tệp mẫu Excel mà chính bản đó cung cấp (trong MISA: chức năng nhập khẩu từ Excel có nút tải tệp mẫu), hoặc tốt hơn là các tệp họ đã điền và nhập thành công vào bản đó. Chép vào `chung/mau-misa/<bản>/`, mỗi bản một thư mục, đặt tên thư mục theo cách người dùng gọi bản đó (ví dụ `2017`, `2026`). Nếu người dùng có sẵn bảng tra cứu quy tắc cột của một bản (cột nào bắt buộc, nhận giá trị nào, dài tối đa bao nhiêu) thì chép kèm vào thư mục của bản đó. Xin cả mẫu chứng từ lẫn mẫu danh mục (khách hàng, nhà cung cấp, vật tư hàng hóa, kho): gặp mã mới là phải xuất tệp danh mục cho người dùng nhập trước, mà tệp đó cũng phải theo đúng mẫu của bản MISA họ dùng.
+**b. Hỏi các bản MISA đang dùng và lo bộ tệp mẫu của từng bản.** Một kế toán có thể làm trên nhiều bản MISA cùng lúc, ví dụ công ty này trên bản 2017, công ty kia trên bản 2026. Hỏi người dùng đang dùng những bản nào.
+
+Skill kèm sẵn bộ tệp mẫu gốc của MISA SME.NET 2017 ở `chung/mau-misa/2017/` và của MISA SME 2026 ở `chung/mau-misa/2026/`, có cả mẫu chứng từ lẫn mẫu danh mục. Người dùng dùng đúng một trong hai bản đó thì không phải xin tệp mẫu, và tên bản ghi trong skill là `2017`, `2026`. Vẫn hỏi họ có tệp nào tự ghép cột hoặc đã điền và nhập thành công không: tệp như vậy cho thấy cách họ làm, điều mà mẫu gốc không có. Không lấy bộ kèm sẵn của bản này dùng tạm cho bản khác.
+
+Với mỗi bản chưa có bộ mẫu, xin các tệp mẫu Excel mà chính bản đó cung cấp (trong MISA: chức năng nhập khẩu từ Excel có nút tải tệp mẫu), hoặc tốt hơn là các tệp họ đã điền và nhập thành công vào bản đó. Chép vào `chung/mau-misa/<bản>/`, mỗi bản một thư mục, đặt tên thư mục theo cách người dùng gọi bản đó (ví dụ `2017`, `2026`). Nếu người dùng có sẵn bảng tra cứu quy tắc cột của một bản (cột nào bắt buộc, nhận giá trị nào, dài tối đa bao nhiêu) thì chép kèm vào thư mục của bản đó. Xin cả mẫu chứng từ lẫn mẫu danh mục (khách hàng, nhà cung cấp, vật tư hàng hóa, kho): gặp mã mới là phải xuất tệp danh mục cho người dùng nhập trước, mà tệp đó cũng phải theo đúng mẫu của bản MISA họ dùng.
 
 Lý do phải lấy từ máy người dùng và phải tách theo bản: các bản MISA khác nhau có cột khác nhau. Bản mới thêm cột (ví dụ cột thuế suất khác), thêm mẫu, và nhận những giá trị mà bản cũ từ chối (ví dụ một mức thuế suất mới). Tệp làm theo mẫu của bản này đem nhập vào bản kia sẽ bị từ chối hoặc lệch cột. Một tệp người dùng đã điền mà không khớp mẫu nào của bản đó (ví dụ họ tự gộp cột của hai mẫu) vẫn dùng được làm mẫu, vì MISA khớp cột theo tên: ghi rõ trong `chung/cau-hinh.md` là mẫu do người dùng tự ghép.
 

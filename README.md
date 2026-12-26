@@ -2,7 +2,7 @@
 
 Skill cho Claude: đọc hóa đơn, chứng từ PDF, điền vào tệp Excel mẫu của MISA theo cách làm riêng của từng công ty, đưa cho kế toán duyệt, rồi xuất tệp để nhập vào MISA.
 
-Skill được phát hành ở dạng sạch: không có công ty nào, không có tệp mẫu nào. Sau khi cài, nó tự học cách làm của từng công ty từ dữ liệu người dùng đã làm trước đó và ghi nhớ cho các tháng sau.
+Skill được phát hành ở dạng sạch: không có công ty nào. Nó kèm sẵn bộ tệp mẫu nhập khẩu gốc của MISA SME.NET 2017 và MISA SME 2026 (thư mục `chung/mau-misa/`, các tệp đó là của MISA). Sau khi cài, nó tự học cách làm của từng công ty từ dữ liệu người dùng đã làm trước đó và ghi nhớ cho các tháng sau.
 
 ## Cài
 
@@ -12,7 +12,7 @@ Chép thư mục này vào thư mục skill của Claude với tên `ke-toan-mis
 git clone https://github.com/KinhLupNe/SkillKeToanMisa "%USERPROFILE%\.claude\skills\ke-toan-misa"
 ```
 
-Lần đầu dùng, skill sẽ hỏi nơi đặt thư mục dữ liệu và xin tệp mẫu nhập khẩu Excel của bản MISA đang dùng.
+Lần đầu dùng, skill sẽ hỏi nơi đặt thư mục dữ liệu và hỏi đang dùng bản MISA nào. Bản 2017 và 2026 đã có sẵn tệp mẫu; bản khác thì skill xin tệp mẫu nhập khẩu Excel của bản đó.
 
 ## Tình trạng
 

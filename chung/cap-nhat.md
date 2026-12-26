@@ -50,7 +50,7 @@ Năm bước dưới đây áp dụng cho phần "Đã xác nhận" của file c
 
 Thư mục skill có thể bị thay nguyên khi người dùng cài bản skill mới, và khi đó mọi kinh nghiệm ghi trong skill sẽ mất. Để không mất:
 
-- **Sau mỗi lần ghi**, chép `chung/cau-hinh.md`, `chung/kinh-nghiem-chung.md`, toàn bộ `cong-ty/` và toàn bộ `chung/mau-misa/` (trừ `cong-ty/_mau.md` và các file `DOC-TRUOC.md`, là file đi kèm bản phát hành) sang `<thư mục dữ liệu>/_sao-luu-so-tay/`, giữ nguyên cây thư mục (`chung/…`, `cong-ty/…`), đè lên bản cũ ở đó.
+- **Sau mỗi lần ghi**, chép `chung/cau-hinh.md`, `chung/kinh-nghiem-chung.md`, toàn bộ `cong-ty/` và các tệp mẫu người dùng đã đưa thêm hoặc đã thay trong `chung/mau-misa/` (trừ `cong-ty/_mau.md`, các file `DOC-TRUOC.md` và bộ mẫu gốc kèm sẵn, là những thứ đi kèm bản phát hành nên cài lại skill là có lại) sang `<thư mục dữ liệu>/_sao-luu-so-tay/`, giữ nguyên cây thư mục (`chung/…`, `cong-ty/…`), đè lên bản cũ ở đó.
 - **Mỗi lần được gọi**, nếu thư mục skill trông như mới cài (không có `chung/cau-hinh.md`) thì hỏi người dùng thư mục dữ liệu ở đâu. Nếu trong đó có `_sao-luu-so-tay/`, chép ngược về thư mục skill (trừ các thư mục con `truoc-khi-sua/` và `da-xoa/`) và báo cho người dùng đã khôi phục những công ty nào.
 - Nếu không ghi được vào thư mục skill (bị khóa), ghi thẳng vào `_sao-luu-so-tay/`, đọc từ đó ở các lần sau, và nói cho người dùng biết.
 
@@ -62,6 +62,6 @@ Thư mục skill có thể bị thay nguyên khi người dùng cài bản skill
 
 ## Thêm bản MISA, đổi bản MISA
 
-- **Người dùng bắt đầu dùng thêm một bản MISA:** xin bộ mẫu của bản đó, chép vào `chung/mau-misa/<bản mới>/`, thêm tên bản vào `chung/cau-hinh.md`. Bộ mẫu của các bản đang có giữ nguyên.
+- **Người dùng bắt đầu dùng thêm một bản MISA:** bản đó đã có bộ mẫu kèm sẵn trong `chung/mau-misa/` thì chỉ cần thêm tên bản vào `chung/cau-hinh.md`. Chưa có thì xin bộ mẫu của bản đó, chép vào `chung/mau-misa/<bản mới>/`, thêm tên bản vào `chung/cau-hinh.md`. Bộ mẫu của các bản đang có giữ nguyên.
 - **Một công ty chuyển sang bản khác:** các kỳ đã làm giữ bản cũ ghi trong `trang-thai` của chúng. Kỳ mới dùng bản người dùng chọn. So dòng tiêu đề của từng mẫu công ty đang dùng giữa hai bản, báo cho người dùng cột nào thêm, cột nào mất, rồi sửa mục "Bản MISA thường dùng" trong file công ty.
 - **Một bản MISA được cập nhật và mẫu đổi cột:** xin tệp mẫu mới, so với tệp đang có, báo chỗ khác, rồi thay tệp. Bản ghi chứng từ của các kỳ chưa xuất phải được rà lại theo tệp mẫu mới.
